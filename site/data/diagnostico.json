@@ -1,5 +1,5 @@
 {
-  "data": "2026-12-16T14:41:16.593Z",
+  "data": "2026-12-16T14:42:11.770Z",
   "lojas": [
     {
       "loja": "KaBuM!",
@@ -98,14 +98,70 @@
         "lojas": 8,
         "aceitas": [],
         "recusadas": [
-          "Magalu: Notebook ASUS TUF Gamer A16 FA607NUQ NVIDIA RTX 4050 AMD Ryzen 7 8GB R",
-          "Casas Bahia: Notebook ASUS TUF Gamer A16 FA607NUQ NVIDIA RTX 4050 AMD Ryzen 7 8GB R",
-          "Shopee: Notebook ASUS TUF Gamer A16 FA607NUQ NVIDIA RTX 4050 AMD Ryzen 7 8GB R",
-          "Fast Shop: Notebook ASUS TUF Gamer A16 FA607NUQ NVIDIA RTX 4050 AMD Ryzen 7 8GB R",
-          "Mercado Livre: Notebook ASUS TUF Gamer A16 FA607NUQ NVIDIA RTX 4050 AMD Ryzen 7 8GB R",
-          "Pontofrio.com: Notebook ASUS TUF Gamer A16 FA607NUQ NVIDIA RTX 4050 AMD Ryzen 7 8GB R",
-          "Americanas.com: Notebook ASUS TUF Gamer A16 FA607NUQ NVIDIA RTX 4050 AMD Ryzen 7 8GB R",
-          "Extra: Notebook ASUS TUF Gamer A16 FA607NUQ NVIDIA RTX 4050 AMD Ryzen 7 8GB R"
+          {
+            "loja": "Magalu",
+            "motivo": "versão 8GB",
+            "titulo": "Notebook ASUS TUF Gamer A16 FA607NUQ NVIDIA RTX 4050 AMD Ryzen 7 8GB R",
+            "link": "https://www.magazineluiza.com.br/notebook-asus-tuf-gamer-a16-fa607nuq-nvidia-rtx-4050-amd-ryzen-7-8gb-ram-512gb-ssd-linu",
+            "preco": "R$ 749,90",
+            "extra": 749.9
+          },
+          {
+            "loja": "Casas Bahia",
+            "motivo": "versão 8GB",
+            "titulo": "Notebook ASUS TUF Gamer A16 FA607NUQ NVIDIA RTX 4050 AMD Ryzen 7 8GB RAM 512GB SSD Linux 16\" LCD LED IPS FHD 144Hz-RL035",
+            "link": "https://www.casasbahia.com.br/notebook-asus-tuf-gamer-a16-fa607nuq-nvidia-rtx-4050-amd-ryzen-7-8gb-ram-512gb-ssd-linux-1",
+            "preco": "R$ 1.249,83",
+            "extra": 1249.83
+          },
+          {
+            "loja": "Shopee",
+            "motivo": "versão 8GB",
+            "titulo": "Notebook ASUS TUF Gamer A16 FA607NUQ NVIDIA RTX 4050 AMD Ryzen 7 8GB RAM 512GB SSD Linux 16\" LCD LED IPS FHD 144Hz RL035",
+            "link": "https://shopee.com.br/product/1644527155/58213134489?gads_t_sig=gqRjZGVrxHCFomtpsTE0MjUxOnRzc19zZGtfa2V5omt20QACpGFsZ2_S",
+            "preco": "R$ 6.347,08",
+            "extra": 6347.08
+          },
+          {
+            "loja": "Fast Shop",
+            "motivo": "versão 8GB",
+            "titulo": "Notebook ASUS TUF Gamer A16 FA607NUQ NVIDIA RTX 4050 AMD Ryzen 7 8GB RAM 512GB SSD Linux 16\" LCD LED IPS FHD 144Hz -RL035",
+            "link": "https://secure3.fastshop.com.br/notebook-asus-tuf-gamer-a16-fa607nuq-nvidia-rtx-4050-amd-ryzen-7-8gb-ram-512gb-ssd-linux",
+            "preco": "R$ 6.299,16",
+            "extra": 6299.16
+          },
+          {
+            "loja": "Mercado Livre",
+            "motivo": "versão 8GB",
+            "titulo": "Notebook ASUS TUF Gamer A16 FA607NUQ NVIDIA RTX 4050 AMD Ryzen 7 8GB RAM 512GB SSD Linux 16\" LCD LED IPS FHD 144Hz RL035",
+            "link": "https://www.mercadolivre.com.br/notebook-asus-tuf-gamer-a16-fa607nuq-nvidia-rtx-4050-amd-ryzen-7-8gb-ram-512gb-ssd-linux",
+            "preco": "R$ 694,90",
+            "extra": 694.9
+          },
+          {
+            "loja": "Pontofrio.com",
+            "motivo": "versão 8GB",
+            "titulo": "Notebook ASUS TUF Gamer A16 FA607NUQ NVIDIA RTX 4050 AMD Ryzen 7 8GB RAM 512GB SSD Linux 16\" LCD LED IPS FHD 144Hz-RL035",
+            "link": "https://www.pontofrio.com.br/notebook-asus-tuf-gamer-a16-fa607nuq-nvidia-rtx-4050-amd-ryzen-7-8gb-ram-512gb-ssd-linux-16",
+            "preco": "R$ 1.249,83",
+            "extra": 1249.83
+          },
+          {
+            "loja": "Americanas.com",
+            "motivo": "versão 8GB",
+            "titulo": "Notebook ASUS TUF Gamer A16 FA607NUQ NVIDIA RTX 4050 AMD Ryzen 7 8GB RAM 512GB SSD Linux 16\" LCD LED IPS FHD 144Hz RL035",
+            "link": "https://www.americanas.com.br/notebook-asus-tuf-gamer-a16-fa607nuq-nvidia-rtx-4050-amd-ryzen-7-8gb-ram-512gb-ssd-linux-1",
+            "preco": "R$ 1.249,98",
+            "extra": 1249.98
+          },
+          {
+            "loja": "Extra",
+            "motivo": "versão 8GB",
+            "titulo": "Notebook ASUS TUF Gamer A16 FA607NUQ NVIDIA RTX 4050 AMD Ryzen 7 8GB RAM 512GB SSD Linux 16\" LCD LED IPS FHD 144Hz-RL035",
+            "link": "https://www.extra.com.br/notebook-asus-tuf-gamer-a16-fa607nuq-nvidia-rtx-4050-amd-ryzen-7-8gb-ram-512gb-ssd-linux-16-quo",
+            "preco": "R$ 1.249,83",
+            "extra": 1249.83
+          }
         ]
       },
       {
@@ -114,19 +170,110 @@
         "lojas": 13,
         "aceitas": [],
         "recusadas": [
-          "Amazon.com.br - Seller: Notebook ASUS TUF Gaming A16, AMD RYZEN 7, RTX4050, 16 GB, 512 GB, W11",
-          "Magalu: Notebook ASUS TUF Gamer A16 FA607NUQ NVIDIA RTX 4050 AMD Ryzen 7 16GB",
-          "Casas Bahia: Notebook ASUS TUF Gamer A16 FA607NUQ NVIDIA RTX 4050 AMD Ryzen 7 16GB ",
-          "KaBuM!: Notebook Asus Tuf Gamer A16 Fa607nuq Nvidia RTX 4050 Amd Ryzen 7 16gb ",
-          "Shopee: Notebook ASUS TUF Gamer A16 FA607NUQ NVIDIA RTX 4050 AMD Ryzen 7 8GB R",
-          "Carrefour: Notebook Asus Tuf Gamer A16 Fa607nuq Nvidia Rtx 4050 Amd Ryzen 7 16Gb ",
-          "Mercado Livre: Notebook ASUS TUF Gamer A16 FA607NUQ NVIDIA RTX 4050 AMD Ryzen 7 8GB R",
-          "Fast Shop: Notebook ASUS TUF Gamer A16 FA607NUQ NVIDIA RTX 4050 AMD Ryzen 7 8GB R",
-          "Pontofrio.com: Notebook ASUS TUF Gamer A16 FA607NUQ NVIDIA RTX 4050 AMD Ryzen 7 16GB ",
-          "Americanas.com: Notebook ASUS TUF Gamer A16 FA607NUQ NVIDIA RTX 4050 AMD Ryzen 7 8GB R",
-          "Americanas.com: Notebook ASUS TUF Gamer A16 FA607NUQ NVIDIA RTX 4050 AMD Ryzen 7 16GB ",
-          "Extra: Notebook ASUS TUF Gamer A16 FA607NUQ NVIDIA RTX 4050 AMD Ryzen 7 16GB ",
-          "Extra: Notebook ASUS TUF Gamer A16 FA607NUQ NVIDIA RTX 4050 AMD Ryzen 7 8GB R"
+          {
+            "loja": "Amazon.com.br - Seller",
+            "motivo": "preço R$ 999,99",
+            "titulo": "Notebook ASUS TUF Gaming A16, AMD RYZEN 7, RTX4050, 16 GB, 512 GB, W11, Tela 16\" LCD LED, Mecha Gray - FA607NUQ-RL019W",
+            "link": "https://www.amazon.com.br/Notebook-ASUS-Gaming-RYZEN-RTX4050/dp/B0H31YGJSY?source=ps-sl-shoppingads-lpcontext&ref_=fplfs",
+            "preco": "R$ 999,99",
+            "extra": 999.99
+          },
+          {
+            "loja": "Magalu",
+            "motivo": "preço R$ 899,90",
+            "titulo": "Notebook ASUS TUF Gamer A16 FA607NUQ NVIDIA RTX 4050 AMD Ryzen 7 16GB",
+            "link": "https://www.magazineluiza.com.br/notebook-asus-tuf-gamer-a16-fa607nuq-nvidia-rtx-4050-amd-ryzen-7-16gb-ram-512gb-ssd-win",
+            "preco": "R$ 899,90",
+            "extra": 899.9
+          },
+          {
+            "loja": "Casas Bahia",
+            "motivo": "preço R$ 1.499,83",
+            "titulo": "Notebook ASUS TUF Gamer A16 FA607NUQ NVIDIA RTX 4050 AMD Ryzen 7 16GB RAM 512GB SSD Windows 11 Home 16\" LCD LED 144Hz IPS-RL019W",
+            "link": "https://www.casasbahia.com.br/notebook-asus-tuf-gamer-a16-fa607nuq-nvidia-rtx-4050-amd-ryzen-7-16gb-ram-512gb-ssd-window",
+            "preco": "R$ 1.499,83",
+            "extra": 1499.83
+          },
+          {
+            "loja": "KaBuM!",
+            "motivo": "preço R$ 1.199,99",
+            "titulo": "Notebook Asus Tuf Gamer A16 Fa607nuq Nvidia RTX 4050 Amd Ryzen 7 16gb Ram 512gb SSD WINDOWS 11 Home 16\" Lcd LED 144hz Ips Rl019w",
+            "link": "https://www.kabum.com.br/produto/1060536/notebook-asus-tuf-gamer-a16-fa607nuq-nvidia-rtx-4050-amd-ryzen-7-16gb-ram-512gb",
+            "preco": "R$ 1.199,99",
+            "extra": 1199.99
+          },
+          {
+            "loja": "Shopee",
+            "motivo": "versão 8GB",
+            "titulo": "Notebook ASUS TUF Gamer A16 FA607NUQ NVIDIA RTX 4050 AMD Ryzen 7 8GB RAM 512GB SSD Linux 16\" LCD LED IPS FHD 144Hz RL035",
+            "link": "https://shopee.com.br/product/1644527155/58213134489?gads_t_sig=gqRjZGVrxHCFomtpsTE0MjUxOnRzc19zZGtfa2V5omt20QACpGFsZ2_S",
+            "preco": "R$ 6.347,08",
+            "extra": 6347.08
+          },
+          {
+            "loja": "Carrefour",
+            "motivo": "preço R$ 731,10",
+            "titulo": "Notebook Asus Tuf Gamer A16 Fa607nuq Nvidia Rtx 4050 Amd Ryzen 7 16Gb Ram 512Gb Ssd Windows 11 Home 16\" Lcd Led 144Hz Ips Rl019w",
+            "link": "https://www.carrefour.com.br/notebook-asus-tuf-gamer-a16-fa607nuq-nvidia-rtx-4050-amd-ryzen-7-16gb-ram-512gb-ssd-windows",
+            "preco": "R$ 731,10",
+            "extra": 731.1
+          },
+          {
+            "loja": "Mercado Livre",
+            "motivo": "versão 8GB",
+            "titulo": "Notebook ASUS TUF Gamer A16 FA607NUQ NVIDIA RTX 4050 AMD Ryzen 7 8GB RAM 512GB SSD Linux 16\" LCD LED IPS FHD 144Hz RL035",
+            "link": "https://www.mercadolivre.com.br/notebook-asus-tuf-gamer-a16-fa607nuq-nvidia-rtx-4050-amd-ryzen-7-8gb-ram-512gb-ssd-linux",
+            "preco": "R$ 694,90",
+            "extra": 694.9
+          },
+          {
+            "loja": "Fast Shop",
+            "motivo": "versão 8GB",
+            "titulo": "Notebook ASUS TUF Gamer A16 FA607NUQ NVIDIA RTX 4050 AMD Ryzen 7 8GB RAM 512GB SSD Linux 16\" LCD LED IPS FHD 144Hz -RL035",
+            "link": "https://secure3.fastshop.com.br/notebook-asus-tuf-gamer-a16-fa607nuq-nvidia-rtx-4050-amd-ryzen-7-8gb-ram-512gb-ssd-linux",
+            "preco": "R$ 6.299,16",
+            "extra": 6299.16
+          },
+          {
+            "loja": "Pontofrio.com",
+            "motivo": "preço R$ 1.499,83",
+            "titulo": "Notebook ASUS TUF Gamer A16 FA607NUQ NVIDIA RTX 4050 AMD Ryzen 7 16GB RAM 512GB SSD Windows 11 Home 16\" LCD LED 144Hz IPS-RL019W",
+            "link": "https://www.pontofrio.com.br/notebook-asus-tuf-gamer-a16-fa607nuq-nvidia-rtx-4050-amd-ryzen-7-16gb-ram-512gb-ssd-windows",
+            "preco": "R$ 1.499,83",
+            "extra": 1499.83
+          },
+          {
+            "loja": "Americanas.com",
+            "motivo": "versão 8GB",
+            "titulo": "Notebook ASUS TUF Gamer A16 FA607NUQ NVIDIA RTX 4050 AMD Ryzen 7 8GB RAM 512GB SSD Linux 16\" LCD LED IPS FHD 144Hz RL035",
+            "link": "https://www.americanas.com.br/notebook-asus-tuf-gamer-a16-fa607nuq-nvidia-rtx-4050-amd-ryzen-7-8gb-ram-512gb-ssd-linux-1",
+            "preco": "R$ 1.249,98",
+            "extra": 1249.98
+          },
+          {
+            "loja": "Americanas.com",
+            "motivo": "preço R$ 1.499,98",
+            "titulo": "Notebook ASUS TUF Gamer A16 FA607NUQ NVIDIA RTX 4050 AMD Ryzen 7 16GB RAM 512GB SSD Windows 11 Home 16\" LCD LED 144Hz IPS RL019W",
+            "link": "https://www.americanas.com.br/notebook-asus-tuf-gamer-a16-fa607nuq-nvidia-rtx-4050-amd-ryzen-7-16gb-ram-512gb-ssd-window",
+            "preco": "R$ 1.499,98",
+            "extra": 1499.98
+          },
+          {
+            "loja": "Extra",
+            "motivo": "preço R$ 1.499,83",
+            "titulo": "Notebook ASUS TUF Gamer A16 FA607NUQ NVIDIA RTX 4050 AMD Ryzen 7 16GB RAM 512GB SSD Windows 11 Home 16\" LCD LED 144Hz IPS-RL019W",
+            "link": "https://www.extra.com.br/notebook-asus-tuf-gamer-a16-fa607nuq-nvidia-rtx-4050-amd-ryzen-7-16gb-ram-512gb-ssd-windows-11-",
+            "preco": "R$ 1.499,83",
+            "extra": 1499.83
+          },
+          {
+            "loja": "Extra",
+            "motivo": "versão 8GB",
+            "titulo": "Notebook ASUS TUF Gamer A16 FA607NUQ NVIDIA RTX 4050 AMD Ryzen 7 8GB RAM 512GB SSD Linux 16\" LCD LED IPS FHD 144Hz-RL035",
+            "link": "https://www.extra.com.br/notebook-asus-tuf-gamer-a16-fa607nuq-nvidia-rtx-4050-amd-ryzen-7-8gb-ram-512gb-ssd-linux-16-quo",
+            "preco": "R$ 1.249,83",
+            "extra": 1249.83
+          }
         ]
       },
       {
@@ -135,7 +282,14 @@
         "lojas": 1,
         "aceitas": [],
         "recusadas": [
-          "Mercado Livre: Notebook ASUS TUF A16 AMD Ryzen 7 170 16 GB 512 GB RTX 4050 6 GB 16\" W"
+          {
+            "loja": "Mercado Livre",
+            "motivo": "preço R$ 889,26",
+            "titulo": "Notebook ASUS TUF A16 AMD Ryzen 7 170 16 GB 512 GB RTX 4050 6 GB 16\" WUXGA 144 Hz Windows 11",
+            "link": "https://www.mercadolivre.com.br/notebook-asus-tuf-a16-amd-ryzen-7-170-16-gb-512-gb-rtx-4050-6-gb-16-wuxga-144-hz-windows",
+            "preco": "R$ 889,26",
+            "extra": 889.26
+          }
         ]
       },
       {
@@ -144,7 +298,14 @@
         "lojas": 1,
         "aceitas": [],
         "recusadas": [
-          "Mercado Livre: Notebook Gamer Asus Tuf Gaming A16 Fa607nuq Amd"
+          {
+            "loja": "Mercado Livre",
+            "motivo": "preço R$ 1.062,79",
+            "titulo": "Notebook Gamer Asus Tuf Gaming A16 Fa607nuq Amd",
+            "link": "https://www.mercadolivre.com.br/notebook-gamer-asus-tuf-gaming-a16-fa607nuq-amd/up/MLBU5244346386?matt_tool=18956390&utm",
+            "preco": "R$ 1.062,79",
+            "extra": 1062.79
+          }
         ]
       },
       {
@@ -177,14 +338,70 @@
           "connectbrasilia.com.br:incerto"
         ],
         "recusadas": [
-          "Amazon.com.br - Retail: Notebook ASUS TUF Gaming F16, Intel Core 5, RTX4050, 16 GB, 512 GB, Ke",
-          "Magalu: Notebook ASUS TUF Gaming F16 FX607VU.RL385 Intel Core 5 210H NVIDIA RT",
-          "Mercado Livre: Computador Portátil Asus Tuf F16 Rtx 4050 16 Fhd+ Ssd De 51",
-          "Horizon Play: Notebook Gamer Asus TUF Gaming F16 Intel Core 5 8GB 512GB SSD 16 RTX 4",
-          "Foxti.com.br: ASUS TUF Gaming F16 FX607 FX607VU-ES51 Core 5 210H 8GB 512GB SSD 16-in",
-          "Mercado Livre: Computador Portátil Asus Tuf F16 Rtx 4050 16 Gb De Ram 1 Tb",
-          "Mercado Livre: Notebook ASUS TUF Gamer F16 FX607VU NVIDIA RTX 4050 Intel Core 5 210H ",
-          "KaBuM!: Notebook Asus Tuf Gamer F16 Fx607vu Nvidia RTX 4050 Intel Core 5 210h "
+          {
+            "loja": "Amazon.com.br - Retail",
+            "motivo": "preço R$ 583,59",
+            "titulo": "Notebook ASUS TUF Gaming F16, Intel Core 5, RTX4050, 16 GB, 512 GB, KeepOS/Linux, Tela 16\" LCD LED, Mecha Gray - FX607VU-RL385",
+            "link": "https://www.amazon.com.br/Notebook-ASUS-Gaming-RTX4050-KeepOS/dp/B0GYPR54HK?source=ps-sl-shoppingads-lpcontext&ref_=fplf",
+            "preco": "R$ 583,59",
+            "extra": 583.59
+          },
+          {
+            "loja": "Magalu",
+            "motivo": "preço R$ 879,90",
+            "titulo": "Notebook ASUS TUF Gaming F16 FX607VU.RL385 Intel Core 5 210H NVIDIA RT",
+            "link": "https://www.magazineluiza.com.br/notebook-asus-tuf-gaming-f16-fx607vu-rl385-intel-core-5-210h-nvidia-rtx-4050-16gb-ram-5",
+            "preco": "R$ 879,90",
+            "extra": 879.9
+          },
+          {
+            "loja": "Mercado Livre",
+            "motivo": "preço R$ 999,46",
+            "titulo": "Computador Portátil Asus Tuf F16 Rtx 4050 16 Fhd+ Ssd De 51",
+            "link": "https://www.mercadolivre.com.br/computador-portatil-asus-tuf-f16-rtx-4050-16-fhd-ssd-de-51/p/MLB2123894988?matt_tool=189",
+            "preco": "R$ 999,46",
+            "extra": 999.46
+          },
+          {
+            "loja": "Horizon Play",
+            "motivo": "8GB",
+            "titulo": "Notebook Gamer Asus TUF Gaming F16 Intel Core 5 8GB 512GB SSD 16 RTX 4050 6GB FX607VU-ES51 - Cinza",
+            "link": "https://www.horizonplay.com.br/produto/notebook-gamer-asus-tuf-gaming-f16-intel-core-5-8gb-512gb-ssd-16-rtx-4050-6gb-fx6",
+            "preco": "R$ 381,87",
+            "extra": 381.87
+          },
+          {
+            "loja": "Foxti.com.br",
+            "motivo": "8GB",
+            "titulo": "ASUS TUF Gaming F16 FX607 FX607VU-ES51 Core 5 210H 8GB 512GB SSD 16-in Gray Rugged Gaming Notebook",
+            "link": "https://www.foxti.com.br/products/asus-tuf-gaming-f16-fx607-fx607vu-es51-core-5-210h-8gb-512gb-ssd-16-in-gray-rugged-gam",
+            "preco": "R$ 23.375,00",
+            "extra": 23375
+          },
+          {
+            "loja": "Mercado Livre",
+            "motivo": "preço R$ 1.262,77",
+            "titulo": "Computador Portátil Asus Tuf F16 Rtx 4050 16 Gb De Ram 1 Tb",
+            "link": "https://www.mercadolivre.com.br/computador-portatil-asus-tuf-f16-rtx-4050-16-gb-de-ram-1-tb/p/MLB2086535200?matt_tool=18",
+            "preco": "R$ 1.262,77",
+            "extra": 1262.77
+          },
+          {
+            "loja": "Mercado Livre",
+            "motivo": "preço R$ 823,72",
+            "titulo": "Notebook ASUS TUF Gamer F16 FX607VU NVIDIA RTX 4050 Intel Core 5 210H 16GB RAM 512GB SSD Linux 16\" LCD LED FHD nível IPS 144 Hz RL385 Lenovo",
+            "link": "https://www.mercadolivre.com.br/notebook-asus-tuf-gamer-f16-fx607vu-nvidia-rtx-4050-intel-core-5-210h-16gb-ram-512gb-ssd",
+            "preco": "R$ 823,72",
+            "extra": 823.72
+          },
+          {
+            "loja": "KaBuM!",
+            "motivo": "preço R$ 699,90",
+            "titulo": "Notebook Asus Tuf Gamer F16 Fx607vu Nvidia RTX 4050 Intel Core 5 210h 16gb Ram 512gb SSD Linux 16\" Lcd LED Fhd Nível Ips 144 Hz Rl385",
+            "link": "https://www.kabum.com.br/produto/1042928/notebook-asus-tuf-gamer-f16-fx607vu-nvidia-rtx-4050-intel-core-5-210h-16gb-ram-",
+            "preco": "R$ 699,90",
+            "extra": 699.9
+          }
         ]
       },
       {
@@ -193,9 +410,30 @@
         "lojas": 3,
         "aceitas": [],
         "recusadas": [
-          "Amazon.com.br - Retail: Notebook ASUS TUF Gaming F16 Intel Core i7, RTX 4050, 8 GB, 512 GB SSD",
-          "KaBuM!: Notebook Gamer ASUS TUF Gaming F16 Intel Core i7, GeForce RTX 4050, 8 ",
-          "Shopee: Notebook ASUS TUF Gaming F16 i7 RTX4050 8GB RAM 512GB KeepOS"
+          {
+            "loja": "Amazon.com.br - Retail",
+            "motivo": "versão 8GB",
+            "titulo": "Notebook ASUS TUF Gaming F16 Intel Core i7, RTX 4050, 8 GB, 512 GB SSD, KeepOS/Linux, 16.0'' FHD, Mecha Gray - FX607VU-RL008",
+            "link": "https://www.amazon.com.br/Notebook-ASUS-Gaming-Intel-KeepOS/dp/B0FHBX4C86?source=ps-sl-shoppingads-lpcontext&ref_=fplfs&",
+            "preco": "R$ 567,52",
+            "extra": 567.52
+          },
+          {
+            "loja": "KaBuM!",
+            "motivo": "versão 8GB",
+            "titulo": "Notebook Gamer ASUS TUF Gaming F16 Intel Core i7, GeForce RTX 4050, 8 GB, 512 GB SSD, KeepOS, 16.0\" FHD 144Hz, Cinza Mecha - FX607VU-RL008",
+            "link": "https://www.kabum.com.br/produto/895880/notebook-gamer-asus-tuf-gaming-f16-intel-core-i7-geforce-rtx-4050-8-gb-512-gb-ss",
+            "preco": "R$ 666,55",
+            "extra": 666.55
+          },
+          {
+            "loja": "Shopee",
+            "motivo": "RAM diferente de 16GB",
+            "titulo": "Notebook ASUS TUF Gaming F16 i7 RTX4050 8GB RAM 512GB KeepOS",
+            "link": "https://shopee.com.br/product/344390826/49857048960?gads_t_sig=gqRjZGVrxHCFomtpsTE0MjUxOnRzc19zZGtfa2V5omt20QACpGFsZ2_SA",
+            "preco": "R$ 7.307,16",
+            "extra": 7307.16
+          }
         ]
       },
       {
@@ -208,11 +446,46 @@
           "HD Store:verificado"
         ],
         "recusadas": [
-          "Hardstore Informática: Notebook Gamer ASUS TUF Gaming F16 FX607VU - Intel Core 5 210H, 16GB D",
-          "KaBuM!: Notebook Asus Tuf Gaming F16 Fx607vu RTX4050 Intel Core 5 210h 16gb Ra",
-          "Mercado Livre: Notebook ASUS TUF Gaming F16, Intel Core 5, NVIDIA RTX 4050, 16GB RAM,",
-          "Oficina dos Bits: Notebook Asus TUF Gaming FX607VU-RL053W - Intel Core 5 210H, RAM 16GB,",
-          "WebContinental: Notebook Gamer FX607VU-RL053W Intel Core I5 16GB 512GB SSD Tela 16 Ful"
+          {
+            "loja": "Hardstore Informática",
+            "motivo": "preço R$ 1.039,12",
+            "titulo": "Notebook Gamer ASUS TUF Gaming F16 FX607VU - Intel Core 5 210H, 16GB DDR5, SSD 512GB NVMe, GeForce RTX 4050, Tela 16\" WUXGA 144Hz, Windows",
+            "link": "https://hardstore.com.br/shop/products/notebook-gamer-asus-tuf-gaming-f16-fx607vu-intel-core-5-210h-16gb-ddr5-ssd-512gb-",
+            "preco": "R$ 1.039,12",
+            "extra": 1039.12
+          },
+          {
+            "loja": "KaBuM!",
+            "motivo": "preço R$ 849,90",
+            "titulo": "Notebook Asus Tuf Gaming F16 Fx607vu RTX4050 Intel Core 5 210h 16gb Ram 512gb SSD WINDOWS 11 Tela Nível Ips 16\" LED 144hz Gray - Rl053w",
+            "link": "https://www.kabum.com.br/produto/877779/notebook-asus-tuf-gaming-f16-fx607vu-rtx4050-intel-core-5-210h-16gb-ram-512gb-ss",
+            "preco": "R$ 849,90",
+            "extra": 849.9
+          },
+          {
+            "loja": "Mercado Livre",
+            "motivo": "preço R$ 864,95",
+            "titulo": "Notebook ASUS TUF Gaming F16, Intel Core 5, NVIDIA RTX 4050, 16GB RAM, 512GB SSD, Windows 11 Home, Tela 16\" FHD+ Mecha Gray - FX607VU-RL053W",
+            "link": "https://www.mercadolivre.com.br/notebook-asus-tuf-gaming-f16-intel-core-5-nvidia-rtx-4050-16gb-ram-512gb-ssd-windows-11-",
+            "preco": "R$ 864,95",
+            "extra": 864.95
+          },
+          {
+            "loja": "Oficina dos Bits",
+            "motivo": "preço R$ 620,36",
+            "titulo": "Notebook Asus TUF Gaming FX607VU-RL053W - Intel Core 5 210H, RAM 16GB, SSD 512GB, GeForce RTX 4050, Tela 16\" 144Hz Full HD+, Windows 11 - Mecha Gray",
+            "link": "https://www.oficinadosbits.com.br/produto/notebook-asus-tuf-gaming-fx607vu-rl053w-intel-core-5-210h-ram-16gb-ssd-512gb-g",
+            "preco": "R$ 620,36",
+            "extra": 620.36
+          },
+          {
+            "loja": "WebContinental",
+            "motivo": "preço R$ 883,44",
+            "titulo": "Notebook Gamer FX607VU-RL053W Intel Core I5 16GB 512GB SSD Tela 16 Full HD Cinza, Prata",
+            "link": "https://www.webcontinental.com.br/notebook-gamer-fx607vu-rl053w-intel-core-i5-16gb-512gb-ssd-16-full-hd-cinza-prata-0032",
+            "preco": "R$ 883,44",
+            "extra": 883.44
+          }
         ]
       },
       {
@@ -221,7 +494,14 @@
         "lojas": 1,
         "aceitas": [],
         "recusadas": [
-          "Desertcart.ae: Tuf Gaming F16 Fx607 Vu Gaming Laptop | Intel Core 5 210 H | Nvidia Ge"
+          {
+            "loja": "Desertcart.ae",
+            "motivo": "loja estrangeira",
+            "titulo": "Tuf Gaming F16 Fx607 Vu Gaming Laptop | Intel Core 5 210 H | Nvidia Ge Force Rtx 4050 | 16 Gb Ram | 512 Gb Ssd | 16.0\" 144 Hz Wuxga Screen | Windows 1",
+            "link": "https://www.desertcart.ae/products/873518467-tuf-gaming-f16-fx607vu-gaming-laptop-intel-core-5-210h-nvidia-geforce-rtx-4",
+            "preco": "R$ 10.906,21",
+            "extra": 10906.21
+          }
         ]
       }
     ]
