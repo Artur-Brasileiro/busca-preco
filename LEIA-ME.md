@@ -6,20 +6,26 @@ Site: https://artur-brasileiro.github.io/busca-preco/
 
 ## Como funciona
 
-O GitHub Pages só serve arquivos e não roda código no servidor. Por isso quem faz a busca é o **GitHub Actions**:
+O GitHub Pages só serve arquivos e não roda código no servidor. Por isso quem faz a busca é o **GitHub Actions** (`.github/workflows/buscar.yml` → `scripts/buscar.mjs`), em 3 partes:
 
-1. Você clica em **Buscar agora** no site, ou em **Run workflow** na aba Actions.
-2. O workflow `.github/workflows/buscar.yml` roda o `scripts/buscar.mjs`, que consulta a SerpAPI (Google Shopping) com a sua chave guardada nos segredos do repositório.
-3. O resultado vai para `site/data/precos.json` e `site/data/historico.json`, e o site é republicado.
+1. **Coletores** trazem ofertas no mesmo formato:
+   - **Google Shopping** (`lib/google.mjs`): busca as fichas do Google e abre cada uma com a *Immersive Product API* da SerpAPI. Assim cada loja aparece com o título e o link do próprio anúncio, o preço à vista (campo `total`) e o parcelado (parcela × vezes).
+   - **Lojas diretas** (`lib/lojas.mjs` + `lista.json`): visita anúncios exatos e lê o preço no Pix e o parcelado direto da página. Hoje só **KaBuM!** e **Fast Shop** deixam o robô ler. Magalu, Casas Bahia, Pichau, Amazon e Mercado Livre bloqueiam, mas entram pelo Google.
+2. **Juiz** (`lib/versoes.mjs`): confere o código da versão no anúncio da loja.
+   - ✅ Verificado: **RL019W / RL167** (A16 16GB) ou **RL053W / RL385 / RL007W** (F16 16GB).
+   - ❌ Descartado: **RL035 / RL054 / RL008** (8GB), RAM diferente, V16, acessórios, usados, lojas estrangeiras e esgotados.
+   - ❔ "Não confirmado": diz 16GB mas não tem código. Aparece separado na página.
+3. **Junção** (`lib/juntar.mjs`): uma oferta por loja e versão, com as verificadas primeiro.
 
-Leva cerca de 1 a 2 minutos. Cada busca gasta **2 consultas** da SerpAPI, uma por modelo.
+Cada busca gasta cerca de **8 consultas** da SerpAPI: 2 buscas + até 3 fichas por modelo. Para gastar menos, crie a variável `MAX_FICHAS` (ex.: `2`) em *Settings → Variables* e passe-a no `buscar.yml`. Lojas diretas não gastam nada.
 
 | Arquivo | O que é |
 |---|---|
 | `site/index.html` | a página |
-| `lib/precos.mjs` | filtro e ordenação. **Para trocar os modelos, edite o objeto `MODELOS`** |
-| `scripts/buscar.mjs` | a busca, o histórico e o aviso no WhatsApp |
-| `test/filtro.test.mjs` | testes do filtro (`node test/filtro.test.mjs`) |
+| `lista.json` | anúncios exatos que o robô visita (cole novos aqui) |
+| `lib/versoes.mjs` | versões aceitas e códigos descartados |
+| `site/data/diagnostico.json` | o que cada fonte trouxe ou recusou, e por quê |
+| `test/filtro.test.mjs` | testes (`node test/filtro.test.mjs`) |
 
 ## Configuração (uma vez só)
 
@@ -40,6 +46,6 @@ Para desligar, mude `MONITOR_ATIVO` para `false`. São 4 consultas por dia, cerc
 ## Se algo der errado
 - **Mensagem de erro no site:** a chave acabou, está errada, ou o limite do mês estourou. Confira no painel da SerpAPI.
 - **"A busca falhou no GitHub":** clique em "Ver detalhes" para abrir o log na aba Actions.
-- **Anúncio errado aparecendo, ou um certo sumindo:** ajuste `tituloServe()` / `EXCLUIR` em `lib/precos.mjs`.
-- **Os modelos mudaram** (ex.: RTX 5050): edite `MODELOS` e o `/4050/` em `lib/precos.mjs`.
+- **Anúncio errado aparecendo, ou um certo sumindo:** abra `site/data/diagnostico.json` para ver o motivo e ajuste as listas em `lib/versoes.mjs`.
+- **Os modelos mudaram** (ex.: RTX 5050): edite `VERSOES` e `MODELOS` em `lib/versoes.mjs`.
 - **O preço do Google pode ser o do Pix ou o parcelado.** Confirme sempre na loja antes de comprar.
