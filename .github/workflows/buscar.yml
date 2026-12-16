@@ -41,7 +41,9 @@ jobs:
           CALLMEBOT_APIKEY: ${{ secrets.CALLMEBOT_APIKEY }}
           MONITOR_ATIVO: ${{ vars.MONITOR_ATIVO }}
           ALERTA_PRECO: ${{ vars.ALERTA_PRECO }}
-        run: node scripts/buscar.mjs
+        run: |
+          node scripts/buscar.mjs
+          node scripts/telegram.mjs || echo "Telegram falhou, seguindo sem ele"
 
       - name: Guardar os preços no repositório
         if: github.event_name != 'push'

@@ -16,12 +16,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node test/filtro.test.mjs
-      - name: Buscar preços
+      - run: node test/filtro.test.mjs && node test/telegram.test.mjs
+      # Teste do Telegram não gasta cota. Para testar o Google também, troque por: node scripts/buscar.mjs
+      - name: Ler Telegram (diagnóstico)
         env:
-          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
-          MAX_FICHAS: "3"
-        run: node scripts/buscar.mjs
+          DIAGNOSTICO: "1"
+        run: node scripts/telegram.mjs
       - name: Guardar resultado no ramo teste
         run: |
           git config user.name "github-actions[bot]"
