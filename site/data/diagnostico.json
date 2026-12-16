@@ -1,0 +1,158 @@
+{
+  "data": "2026-12-16T14:38:23.014Z",
+  "lojas": [
+    {
+      "loja": "KaBuM!",
+      "url": "https://www.kabum.com.br/produto/1060536/notebook-asus-tuf-gamer-a16-fa607nuq-nvidia-rtx-4050-amd-ryzen-7-16gb-ram-512gb-ssd-windows-11-home-16-lcd-led-144hz-ips-rl019w",
+      "versao": "A16-RL019W",
+      "status": 200,
+      "bytes": 120269,
+      "titulo": "Notebook Asus Tuf Gamer A16 Fa607nuq Nvidia RTX 4050 Amd Ryzen 7 16gb Ram 512gb SSD WINDOWS 11 Home 16\" Lcd LED 144hz Ips Rl019w",
+      "jsonLd": true,
+      "precoLd": 10199.91,
+      "vista": 10199.91,
+      "parcelado": 11999.9,
+      "disponivel": true
+    },
+    {
+      "loja": "Magalu",
+      "url": "https://www.magazineluiza.com.br/notebook-asus-tuf-gamer-a16-fa607nuq-nvidia-rtx-4050-amd-ryzen-7-16gb-ram-512gb-ssd-windows-11-home-16-lcd-led-144hz-ips-rl019w/p/dg9324e3jj/in/nass/",
+      "versao": "A16-RL019W",
+      "status": 403,
+      "bytes": 1075,
+      "erro": "HTTP 403"
+    },
+    {
+      "loja": "Casas Bahia",
+      "url": "https://www.casasbahia.com.br/notebook-asus-tuf-gamer-a16-fa607nuq-nvidia-rtx-4050-amd-ryzen-7-16gb-ram-512gb-ssd-windows-11-home-16-quot-lcd-led-144hz-ips-rl019w/p/1582697801",
+      "versao": "A16-RL019W",
+      "status": 403,
+      "bytes": 3138,
+      "erro": "HTTP 403"
+    },
+    {
+      "loja": "Casas Bahia",
+      "url": "https://www.casasbahia.com.br/notebook-asus-tuf-gaming-a16-amd-ryzen-7-16gb-512gb-ssd-tela-de-16-quot-rtx-4050-mecha-gray-fa607nuq-rl019w/p/1582873495",
+      "versao": "A16-RL019W",
+      "status": 403,
+      "bytes": 3138,
+      "erro": "HTTP 403"
+    },
+    {
+      "loja": "Fast Shop",
+      "url": "https://site.fastshop.com.br/notebook-asus-tuf-gamer-a16-fa607nuq-nvidia-rtx-4050-amd-ryzen-7-16gb-ram-512gb-ssd-windows-11-home-16--lcd-led-144hz-ips-rl019w-174793/p",
+      "versao": "A16-RL019W",
+      "status": 200,
+      "bytes": 585493,
+      "titulo": "Notebook ASUS TUF Gamer A16 FA607NUQ NVIDIA RTX 4050 AMD Ryzen 7 16GB RAM 512GB SSD Windows 11 Home 16&quot; LCD LED 144Hz IPS-RL019W",
+      "jsonLd": true,
+      "precoLd": 7559.16,
+      "vista": 7559.16,
+      "parcelado": null,
+      "disponivel": true
+    },
+    {
+      "loja": "Amazon",
+      "url": "https://www.amazon.com.br/Notebook-ASUS-Gaming-RYZEN-RTX4050/dp/B0H31YGJSY",
+      "versao": "A16-RL019W",
+      "status": 503,
+      "bytes": 322,
+      "erro": "HTTP 503"
+    },
+    {
+      "loja": "Casas Bahia",
+      "url": "https://www.casasbahia.com.br/notebook-asus-tuf-gamer-a16-fa607nuq-rtx-4050-ryzen-7-16gb-ram-512gb-ssd-linux-16-quot-lcd-led-144hz-ips-rl167/p/1582697906",
+      "versao": "A16-RL167",
+      "status": 403,
+      "bytes": 3138,
+      "erro": "HTTP 403"
+    },
+    {
+      "loja": "Fast Shop",
+      "url": "https://site.fastshop.com.br/notebook-asus-tuf-gamer-a16-fa607nuq-rtx-4050-ryzen-7-16gb-ram-512gb-ssd-linux-16--lcd-led-144hz-ips-rl167-174775/p",
+      "versao": "A16-RL167",
+      "status": 404,
+      "bytes": 402223,
+      "erro": "HTTP 404"
+    },
+    {
+      "loja": "Amazon",
+      "url": "https://www.amazon.com.br/Notebook-Gamer-Fa607nuq-Ryzen-512gb/dp/B0H9ZWHN56",
+      "versao": "A16-RL167",
+      "status": 503,
+      "bytes": 322,
+      "erro": "HTTP 503"
+    },
+    {
+      "loja": "Magalu",
+      "url": "https://www.magazineluiza.com.br/notebook-asus-tuf-gaming-f16-fx607vu-rtx4050-intel-core-5-210h-16gb-ram-512gb-ssd-windows-11-tela-nivel-ips-16-led-144hz-gray-rl053w/p/bb23b5k163/in/ntbg/",
+      "versao": "F16-RL053W",
+      "status": 403,
+      "bytes": 1075,
+      "erro": "HTTP 403"
+    },
+    {
+      "loja": "Mercado Livre",
+      "url": "https://www.mercadolivre.com.br/notebook-asus-tuf-gaming-f16-fx607vu-rtx4050-intel-core-5-210h-16gb-ram-512gb-ssd-windows-11-tela-nivel-ips-16-led-144hz-gray-rl053w/p/MLB50380495",
+      "versao": "F16-RL053W",
+      "status": 200,
+      "bytes": 31483,
+      "titulo": "Mercado Libre",
+      "jsonLd": false,
+      "precoLd": null,
+      "vista": null,
+      "parcelado": null,
+      "disponivel": true,
+      "erro": "não achei o preço na página"
+    },
+    {
+      "loja": "Pichau",
+      "url": "https://www.pichau.com.br/notebook-gamer-asus-tuf-gaming-f16-16-pol-fhd-core-i5-210h-16gb-ssd-512gb-rtx-4050-mecha-gray-fx607vu-rl053w",
+      "versao": "F16-RL053W",
+      "status": 403,
+      "bytes": 5869,
+      "erro": "HTTP 403"
+    },
+    {
+      "loja": "Amazon",
+      "url": "https://www.amazon.com.br/Notebook-ASUS-Gaming-Intel-Mecha/dp/B0F9R7CMRW",
+      "versao": "F16-RL053W",
+      "status": 200,
+      "bytes": 3900,
+      "titulo": "Amazon.com.br",
+      "jsonLd": false,
+      "precoLd": null,
+      "vista": null,
+      "parcelado": null,
+      "disponivel": true,
+      "erro": "não achei o preço na página"
+    },
+    {
+      "loja": "KaBuM!",
+      "url": "https://www.kabum.com.br/produto/1042928",
+      "versao": "F16-RL385",
+      "status": 200,
+      "bytes": 126848,
+      "titulo": "Notebook Asus Tuf Gamer F16 Fx607vu Nvidia RTX 4050 Intel Core 5 210h 16gb Ram 512gb SSD Linux 16\" Lcd LED Fhd Nível Ips 144 Hz Rl385",
+      "jsonLd": true,
+      "precoLd": 5949.15,
+      "vista": 5949.15,
+      "parcelado": null,
+      "disponivel": false,
+      "erro": "indisponível"
+    },
+    {
+      "loja": "Casas Bahia",
+      "url": "https://www.casasbahia.com.br/notebook-asus-tuf-gamer-f16-fx607vu-nvidia-rtx-4050-intel-core-5-210h-16gb-ram-512gb-ssd-linux-16-quot-lcd-led-fhd-nivel-ips-144-hz-rl385/p/1582653343",
+      "versao": "F16-RL385",
+      "status": 403,
+      "bytes": 3138,
+      "erro": "HTTP 403"
+    }
+  ],
+  "google": {
+    "ofertas": 9,
+    "consultas": 10
+  },
+  "erros": []
+}

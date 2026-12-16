@@ -9,5 +9,16 @@
       "preco": 6690,
       "loja": "connectbrasilia.com.br"
     }
+  },
+  {
+    "data": "2026-12-16T14:38:23.014Z",
+    "A16": {
+      "preco": 7559.16,
+      "loja": "Fast Shop"
+    },
+    "F16": {
+      "preco": 7399.99,
+      "loja": "Pichau"
+    }
   }
 ]
