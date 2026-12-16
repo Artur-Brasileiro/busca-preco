@@ -1,6 +1,50 @@
 {
-  "ofertas": [],
+  "ofertas": [
+    {
+      "modelo": "A16",
+      "modeloNome": "TUF Gaming A16",
+      "titulo": "Notebook Gamer ASUS TUF Gaming A16 AMD Ryzen 7 RTX 4050 16GB RAM",
+      "loja": "Magalu",
+      "preco": 6599.12,
+      "link": "https://www.google.com.br/search?ibp=oshop&q=ASUS TUF Gaming A16 FA607NUQ RTX 4050 16GB&prds=catalogid:11473888479457727058,productid:5310980335321067736,headlineOfferDocid:12020088397404674069,imageDocid:11389059942597491163,rds:PC_13011819128947294870|PROD_PC_13011819128947294870,gpcid:13011819128947294870,mid:576462567115508288,pvt:hg&hl=pt&gl=br&udm=28",
+      "imagem": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcS5Jw1230v0Tnf7SEhkCl_syg_qEVkWhK4UwmJxzuBL0zs-RcrX8wDexLGfgT5V-vU-1DX9NUB06KiiMyJSaailrT6Rab1EarKNglpTAA6kWJE6AIfh8Gav",
+      "entrega": null
+    },
+    {
+      "modelo": "F16",
+      "modeloNome": "TUF Gaming F16",
+      "titulo": "Asus Tuf Gaming F16 Core 5 210h Rtx4050 Win - Mecha Gray (16GB, 2TB(2x1TB))",
+      "loja": "connectbrasilia.com.br",
+      "preco": 6690,
+      "link": "https://www.google.com.br/search?ibp=oshop&q=ASUS TUF Gaming F16 FX607VU RTX 4050 16GB&prds=productid:17370627483135699736,headlineOfferDocid:17370627483135699736,imageDocid:13950099566646543606,rds:PC_13753967809645832453|PROD_PC_13753967809645832453,pvt:hg&hl=pt&gl=br&udm=28",
+      "imagem": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQ4E5S20k-ymzeSe6pI-sF3ApXTYYlHZSXe-73-7rtfVziXOVi4aU7iwT0nna9TD-WgCgoNCOTuZcPXx15XM29dmrQ8pO4K",
+      "entrega": null
+    },
+    {
+      "modelo": "A16",
+      "modeloNome": "TUF Gaming A16",
+      "titulo": "Notebook ASUS TUF A16 AMD Ryzen 7 170 16 GB 512 GB RTX 4050 6 GB 16\" WUXGA 144 Hz Windows 11",
+      "loja": "Mercado Livre",
+      "preco": 9251.9,
+      "link": "https://www.google.com.br/search?ibp=oshop&q=ASUS TUF Gaming A16 FA607NUQ RTX 4050 16GB&prds=productid:12750911016947222989,headlineOfferDocid:12750911016947222989,imageDocid:10119232467662632112,rds:PC_15102113797273625375|PROD_PC_15102113797273625375,pvt:hg&hl=pt&gl=br&udm=28",
+      "imagem": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTwZuMtY2KUoVs9QmvF5fxr0Wwy-PR8O8U8h7g6KhBivaPCFWa8xaVfH0QVz_KQtuiHHMcgU8lQpVEPm6kQqRmb7ANrAvz99fONIc2eY-sABSNR4YYIUOs2",
+      "entrega": null
+    },
+    {
+      "modelo": "A16",
+      "modeloNome": "TUF Gaming A16",
+      "titulo": "Notebook Gamer ASUS TUF Gaming A16 AMD Ryzen 7 RTX 4050 16GB RAM",
+      "loja": "Amazon.com.br - Seller",
+      "preco": 11999.9,
+      "link": "https://www.google.com.br/search?ibp=oshop&q=ASUS TUF Gaming A16 FA607NUQ RTX 4050 16GB&prds=catalogid:11473888479457727058,productid:5310980335321067736,headlineOfferDocid:7647564896801560086,imageDocid:11389059942597491163,rds:PC_13011819128947294870|PROD_PC_13011819128947294870,gpcid:13011819128947294870,mid:576462567115508288,pvt:hg&hl=pt&gl=br&udm=28",
+      "imagem": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcS5Jw1230v0Tnf7SEhkCl_syg_qEVkWhK4UwmJxzuBL0zs-RcrX8wDexLGfgT5V-vU-1DX9NUB06KiiMyJSaailrT6Rab1EarKNglpTAA6kWJE6AIfh8Gav",
+      "entrega": null
+    }
+  ],
   "erros": [],
-  "atualizadoEm": null,
-  "monitor": { "ativo": false, "alvo": null }
+  "atualizadoEm": "2026-12-16T14:00:42.412Z",
+  "monitor": {
+    "ativo": false,
+    "alvo": null
+  }
 }

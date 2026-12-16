@@ -1,1 +1,13 @@
-[]
+[
+  {
+    "data": "2026-12-16T14:00:42.412Z",
+    "A16": {
+      "preco": 6599.12,
+      "loja": "Magalu"
+    },
+    "F16": {
+      "preco": 6690,
+      "loja": "connectbrasilia.com.br"
+    }
+  }
+]
