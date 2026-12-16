@@ -114,7 +114,7 @@
     }
   ],
   "erros": [],
-  "atualizadoEm": "2026-12-16T14:40:22.670Z",
+  "atualizadoEm": "2026-12-16T14:41:16.593Z",
   "monitor": {
     "ativo": false,
     "alvo": null
@@ -122,7 +122,7 @@
   "fontes": {
     "lojas": {
       "lidas": 2,
-      "total": 6
+      "total": 5
     },
     "google": {
       "ofertas": 8,

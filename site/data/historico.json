@@ -31,5 +31,16 @@
       "preco": 7399.99,
       "loja": "Pichau"
     }
+  },
+  {
+    "data": "2026-12-16T14:41:16.593Z",
+    "A16": {
+      "preco": 7559.16,
+      "loja": "Fast Shop"
+    },
+    "F16": {
+      "preco": 7399.99,
+      "loja": "Pichau"
+    }
   }
 ]

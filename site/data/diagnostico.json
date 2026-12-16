@@ -1,5 +1,5 @@
 {
-  "data": "2026-12-16T14:40:22.670Z",
+  "data": "2026-12-16T14:41:16.593Z",
   "lojas": [
     {
       "loja": "KaBuM!",
@@ -54,14 +54,6 @@
       "parcelado": null,
       "disponivel": false,
       "erro": "indisponível"
-    },
-    {
-      "loja": "Fast Shop",
-      "url": "https://site.fastshop.com.br/notebook-asus-tuf-gaming-f16-fx607vu-rtx4050-intel-core-5-210h-16gb-ram-512gb-ssd-windows-11-tela-nivel-ips-16--led-144hz-gray---rl053w-103301/p",
-      "versao": "F16-RL053W",
-      "status": 404,
-      "bytes": 402223,
-      "erro": "HTTP 404"
     },
     {
       "loja": "KaBuM!",
