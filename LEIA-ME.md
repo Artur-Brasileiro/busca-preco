@@ -8,7 +8,14 @@ desejos.json ─► confere cada mensagem (palavras obrigatórias, proibidas, pr
                 └─► bateu? ──► WhatsApp (CallMeBot) com preço, cupom, loja e link
 ```
 
-## Configurar o WhatsApp (uma vez só)
+## Configurar o aviso pelo Telegram (recomendado)
+
+1. No Telegram, abra o **@BotFather**, mande `/newbot`, escolha um nome e um usuário terminado em `bot`. Ele responde com um **token**.
+2. Abra o seu bot novo e mande `/start`.
+3. No GitHub: **Settings → Secrets and variables → Actions → New repository secret** → nome `TELEGRAM_BOT_TOKEN`, valor = o token.
+4. **Actions → Vigia de ofertas → Run workflow**, marque *Só mandar uma mensagem de teste* → **Run workflow**. Chega um "✅ Vigia de ofertas conectado!".
+
+## Configurar o WhatsApp (opcional; o CallMeBot às vezes fica lotado)
 
 1. Salve nos contatos do celular o número do CallMeBot que aparece em https://www.callmebot.com/blog/free-api-whatsapp-messages/
 2. Mande para esse contato, pelo WhatsApp: `I allow callmebot to send me messages`

@@ -37,6 +37,40 @@ async function enviarWhatsApp(texto) {
   return ok;
 }
 
+// Aviso pelo Telegram: um bot seu (criado no @BotFather) te manda a mensagem.
+// Segredo: TELEGRAM_BOT_TOKEN. O chat é descoberto sozinho depois que você manda /start pro bot.
+async function enviarTelegram(texto) {
+  const token = process.env.TELEGRAM_BOT_TOKEN;
+  if (!token) return false;
+  const api = `https://api.telegram.org/bot${token}`;
+  let chat = process.env.TELEGRAM_CHAT_ID || (await ler("vigia/telegram-chat.json", {})).id;
+  if (!chat) {
+    const r = await fetch(`${api}/getUpdates`).then((x) => x.json()).catch(() => ({}));
+    const u = (r.result || []).reverse().find((x) => x.message?.chat?.type === "private");
+    if (!u) {
+      console.log("⚠ Telegram: mande /start para o seu bot e rode de novo.");
+      return false;
+    }
+    chat = u.message.chat.id;
+    await salvar("vigia/telegram-chat.json", { id: chat });
+    console.log("Telegram: chat encontrado e guardado.");
+  }
+  const resp = await fetch(`${api}/sendMessage`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ chat_id: chat, text: texto.replace(/\*/g, "") }),
+  });
+  const j = await resp.json().catch(() => ({}));
+  console.log(`Telegram: ${j.ok ? "enviado" : "FALHOU " + (j.description || resp.status)}`);
+  return !!j.ok;
+}
+
+async function enviarAviso(texto) {
+  const tg = await enviarTelegram(texto);
+  const wa = await enviarWhatsApp(texto);
+  return tg || wa;
+}
+
 function montarAviso(desejo, o, conf) {
   const linhas = [`🔔 *${desejo.nome}*`, "", o.titulo];
   if (o.precoVista == null && o.precoParcelado != null) {
@@ -57,6 +91,11 @@ function montarAviso(desejo, o, conf) {
 }
 
 // ---------------------------------------------------------------
+if (process.env.TESTAR_AVISO === "true") {
+  const ok = await enviarAviso("✅ Vigia de ofertas conectado! Quando aparecer algo da sua lista de desejos nos canais, eu te aviso aqui.");
+  console.log(ok ? "Aviso de teste enviado." : "Nenhum aviso configurado funcionou. Veja as mensagens acima.");
+  process.exit(ok ? 0 : 1);
+}
 const canais = await ler("canais.json", []);
 const desejos = (await ler(process.env.DESEJOS || "desejos.json", [])).map(prepararDesejo);
 const avisados = await ler("vigia/avisados.json", []);
@@ -103,7 +142,7 @@ let enviados = 0;
 for (const e of novos.slice(0, MAX_AVISOS_POR_RODADA)) {
   const texto = montarAviso(e.desejo, e.oferta, e.conf);
   console.log("\n" + texto);
-  if (await enviarWhatsApp(texto)) {
+  if (await enviarAviso(texto)) {
     avisados.push(`${e.oferta.post}|${e.desejo.nome}`);
     enviados++;
   }
