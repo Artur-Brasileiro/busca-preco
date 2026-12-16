@@ -1,5 +1,5 @@
 {
-  "data": "2026-12-16T14:38:23.014Z",
+  "data": "2026-12-16T14:40:22.670Z",
   "lojas": [
     {
       "loja": "KaBuM!",
@@ -15,30 +15,6 @@
       "disponivel": true
     },
     {
-      "loja": "Magalu",
-      "url": "https://www.magazineluiza.com.br/notebook-asus-tuf-gamer-a16-fa607nuq-nvidia-rtx-4050-amd-ryzen-7-16gb-ram-512gb-ssd-windows-11-home-16-lcd-led-144hz-ips-rl019w/p/dg9324e3jj/in/nass/",
-      "versao": "A16-RL019W",
-      "status": 403,
-      "bytes": 1075,
-      "erro": "HTTP 403"
-    },
-    {
-      "loja": "Casas Bahia",
-      "url": "https://www.casasbahia.com.br/notebook-asus-tuf-gamer-a16-fa607nuq-nvidia-rtx-4050-amd-ryzen-7-16gb-ram-512gb-ssd-windows-11-home-16-quot-lcd-led-144hz-ips-rl019w/p/1582697801",
-      "versao": "A16-RL019W",
-      "status": 403,
-      "bytes": 3138,
-      "erro": "HTTP 403"
-    },
-    {
-      "loja": "Casas Bahia",
-      "url": "https://www.casasbahia.com.br/notebook-asus-tuf-gaming-a16-amd-ryzen-7-16gb-512gb-ssd-tela-de-16-quot-rtx-4050-mecha-gray-fa607nuq-rl019w/p/1582873495",
-      "versao": "A16-RL019W",
-      "status": 403,
-      "bytes": 3138,
-      "erro": "HTTP 403"
-    },
-    {
       "loja": "Fast Shop",
       "url": "https://site.fastshop.com.br/notebook-asus-tuf-gamer-a16-fa607nuq-nvidia-rtx-4050-amd-ryzen-7-16gb-ram-512gb-ssd-windows-11-home-16--lcd-led-144hz-ips-rl019w-174793/p",
       "versao": "A16-RL019W",
@@ -52,84 +28,44 @@
       "disponivel": true
     },
     {
-      "loja": "Amazon",
-      "url": "https://www.amazon.com.br/Notebook-ASUS-Gaming-RYZEN-RTX4050/dp/B0H31YGJSY",
-      "versao": "A16-RL019W",
-      "status": 503,
-      "bytes": 322,
-      "erro": "HTTP 503"
+      "loja": "KaBuM!",
+      "url": "https://www.kabum.com.br/produto/1051697/notebook-asus-tuf-gamer-a16-fa607nuq-rtx-4050-ryzen-7-16gb-ram-512gb-ssd-linux-16-lcd-led-144hz-ips-rl167",
+      "versao": "A16-RL167",
+      "status": 200,
+      "bytes": 120473,
+      "titulo": "Notebook Asus Tuf Gamer A16 Fa607nuq RTX 4050 Ryzen 7 16gb Ram 512gb SSD Linux 16\" Lcd LED 144hz Ips Rl167",
+      "jsonLd": true,
+      "precoLd": 11499,
+      "vista": 11499,
+      "parcelado": null,
+      "disponivel": false,
+      "erro": "indisponível"
     },
     {
-      "loja": "Casas Bahia",
-      "url": "https://www.casasbahia.com.br/notebook-asus-tuf-gamer-a16-fa607nuq-rtx-4050-ryzen-7-16gb-ram-512gb-ssd-linux-16-quot-lcd-led-144hz-ips-rl167/p/1582697906",
-      "versao": "A16-RL167",
-      "status": 403,
-      "bytes": 3138,
-      "erro": "HTTP 403"
+      "loja": "KaBuM!",
+      "url": "https://www.kabum.com.br/produto/877779/notebook-asus-tuf-gaming-f16-fx607vu-rtx4050-intel-core-5-210h-16gb-ram-512gb-ssd-windows-11-tela-nivel-ips-16-led-144hz-gray-rl053w",
+      "versao": "F16-RL053W",
+      "status": 200,
+      "bytes": 116478,
+      "titulo": "Notebook Asus Tuf Gaming F16 Fx607vu RTX4050 Intel Core 5 210h 16gb Ram 512gb SSD WINDOWS 11 Tela Nível Ips 16\" LED 144hz Gray - Rl053w",
+      "jsonLd": true,
+      "precoLd": 7224.15,
+      "vista": 7224.15,
+      "parcelado": null,
+      "disponivel": false,
+      "erro": "indisponível"
     },
     {
       "loja": "Fast Shop",
-      "url": "https://site.fastshop.com.br/notebook-asus-tuf-gamer-a16-fa607nuq-rtx-4050-ryzen-7-16gb-ram-512gb-ssd-linux-16--lcd-led-144hz-ips-rl167-174775/p",
-      "versao": "A16-RL167",
+      "url": "https://site.fastshop.com.br/notebook-asus-tuf-gaming-f16-fx607vu-rtx4050-intel-core-5-210h-16gb-ram-512gb-ssd-windows-11-tela-nivel-ips-16--led-144hz-gray---rl053w-103301/p",
+      "versao": "F16-RL053W",
       "status": 404,
       "bytes": 402223,
       "erro": "HTTP 404"
     },
     {
-      "loja": "Amazon",
-      "url": "https://www.amazon.com.br/Notebook-Gamer-Fa607nuq-Ryzen-512gb/dp/B0H9ZWHN56",
-      "versao": "A16-RL167",
-      "status": 503,
-      "bytes": 322,
-      "erro": "HTTP 503"
-    },
-    {
-      "loja": "Magalu",
-      "url": "https://www.magazineluiza.com.br/notebook-asus-tuf-gaming-f16-fx607vu-rtx4050-intel-core-5-210h-16gb-ram-512gb-ssd-windows-11-tela-nivel-ips-16-led-144hz-gray-rl053w/p/bb23b5k163/in/ntbg/",
-      "versao": "F16-RL053W",
-      "status": 403,
-      "bytes": 1075,
-      "erro": "HTTP 403"
-    },
-    {
-      "loja": "Mercado Livre",
-      "url": "https://www.mercadolivre.com.br/notebook-asus-tuf-gaming-f16-fx607vu-rtx4050-intel-core-5-210h-16gb-ram-512gb-ssd-windows-11-tela-nivel-ips-16-led-144hz-gray-rl053w/p/MLB50380495",
-      "versao": "F16-RL053W",
-      "status": 200,
-      "bytes": 31483,
-      "titulo": "Mercado Libre",
-      "jsonLd": false,
-      "precoLd": null,
-      "vista": null,
-      "parcelado": null,
-      "disponivel": true,
-      "erro": "não achei o preço na página"
-    },
-    {
-      "loja": "Pichau",
-      "url": "https://www.pichau.com.br/notebook-gamer-asus-tuf-gaming-f16-16-pol-fhd-core-i5-210h-16gb-ssd-512gb-rtx-4050-mecha-gray-fx607vu-rl053w",
-      "versao": "F16-RL053W",
-      "status": 403,
-      "bytes": 5869,
-      "erro": "HTTP 403"
-    },
-    {
-      "loja": "Amazon",
-      "url": "https://www.amazon.com.br/Notebook-ASUS-Gaming-Intel-Mecha/dp/B0F9R7CMRW",
-      "versao": "F16-RL053W",
-      "status": 200,
-      "bytes": 3900,
-      "titulo": "Amazon.com.br",
-      "jsonLd": false,
-      "precoLd": null,
-      "vista": null,
-      "parcelado": null,
-      "disponivel": true,
-      "erro": "não achei o preço na página"
-    },
-    {
       "loja": "KaBuM!",
-      "url": "https://www.kabum.com.br/produto/1042928",
+      "url": "https://www.kabum.com.br/produto/1042928/notebook-asus-tuf-gamer-f16-fx607vu-nvidia-rtx-4050-intel-core-5-210h-16gb-ram-512gb-ssd-linux-16-lcd-led-fhd-nivel-ips-144-hz-rl385",
       "versao": "F16-RL385",
       "status": 200,
       "bytes": 126848,
@@ -140,19 +76,163 @@
       "parcelado": null,
       "disponivel": false,
       "erro": "indisponível"
-    },
-    {
-      "loja": "Casas Bahia",
-      "url": "https://www.casasbahia.com.br/notebook-asus-tuf-gamer-f16-fx607vu-nvidia-rtx-4050-intel-core-5-210h-16gb-ram-512gb-ssd-linux-16-quot-lcd-led-fhd-nivel-ips-144-hz-rl385/p/1582653343",
-      "versao": "F16-RL385",
-      "status": 403,
-      "bytes": 3138,
-      "erro": "HTTP 403"
     }
   ],
   "google": {
-    "ofertas": 9,
-    "consultas": 10
+    "ofertas": 8,
+    "consultas": 10,
+    "fichas": [
+      {
+        "modelo": "A16",
+        "resultadosDaBusca": 16,
+        "titulos": [
+          "Notebook Gamer ASUS TUF Gaming A16 AMD Ryzen 7 RTX 4050 16GB RAM",
+          "Notebook Gamer ASUS TUF Gaming A16 AMD Ryzen 7 RTX 4050 16GB RAM",
+          "Notebook ASUS TUF A16 AMD Ryzen 7 170 16 GB 512 GB RTX 4050 6 GB 16\" WUXGA 144 Hz Windows 11",
+          "Notebook Gamer Asus Tuf Gaming A16 Fa607nuq Amd",
+          "Notebook Asus Tuf Gaming A16 Fa607nuq 16 Pulgadas",
+          "Notebook ASUS Tuf Gaming A16 Fa607Nuq Ws73 R7 170 4 75 16Gbd5 512Ssd",
+          "Laptop Gamer Asus Tuf Gaming A16 Fa607nuq 16",
+          "Notebook Gamer Asus Tuf Gaming A16 Fa607nuq 16",
+          "Notebook Gamer Asus Tuf Gaming A16 Fa607nuq-ws73",
+          "Notebook Asus Tuf Gaming A16 Fa607nuq Ryzen 7 170",
+          "Notebook ASUS TUF Gaming F16 Intel Core 5 210H NVIDIA RTX 4050",
+          "Notebook ASUS TUF Gaming F16 Intel Core i7"
+        ]
+      },
+      {
+        "modelo": "A16",
+        "ficha": "Notebook Gamer ASUS TUF Gaming A16 AMD Ryzen 7 RTX 4050 16GB RAM",
+        "lojas": 8,
+        "aceitas": [],
+        "recusadas": [
+          "Magalu: Notebook ASUS TUF Gamer A16 FA607NUQ NVIDIA RTX 4050 AMD Ryzen 7 8GB R",
+          "Casas Bahia: Notebook ASUS TUF Gamer A16 FA607NUQ NVIDIA RTX 4050 AMD Ryzen 7 8GB R",
+          "Shopee: Notebook ASUS TUF Gamer A16 FA607NUQ NVIDIA RTX 4050 AMD Ryzen 7 8GB R",
+          "Fast Shop: Notebook ASUS TUF Gamer A16 FA607NUQ NVIDIA RTX 4050 AMD Ryzen 7 8GB R",
+          "Mercado Livre: Notebook ASUS TUF Gamer A16 FA607NUQ NVIDIA RTX 4050 AMD Ryzen 7 8GB R",
+          "Pontofrio.com: Notebook ASUS TUF Gamer A16 FA607NUQ NVIDIA RTX 4050 AMD Ryzen 7 8GB R",
+          "Americanas.com: Notebook ASUS TUF Gamer A16 FA607NUQ NVIDIA RTX 4050 AMD Ryzen 7 8GB R",
+          "Extra: Notebook ASUS TUF Gamer A16 FA607NUQ NVIDIA RTX 4050 AMD Ryzen 7 8GB R"
+        ]
+      },
+      {
+        "modelo": "A16",
+        "ficha": "Notebook Gamer ASUS TUF Gaming A16 AMD Ryzen 7 RTX 4050 16GB RAM",
+        "lojas": 13,
+        "aceitas": [],
+        "recusadas": [
+          "Amazon.com.br - Seller: Notebook ASUS TUF Gaming A16, AMD RYZEN 7, RTX4050, 16 GB, 512 GB, W11",
+          "Magalu: Notebook ASUS TUF Gamer A16 FA607NUQ NVIDIA RTX 4050 AMD Ryzen 7 16GB",
+          "Casas Bahia: Notebook ASUS TUF Gamer A16 FA607NUQ NVIDIA RTX 4050 AMD Ryzen 7 16GB ",
+          "KaBuM!: Notebook Asus Tuf Gamer A16 Fa607nuq Nvidia RTX 4050 Amd Ryzen 7 16gb ",
+          "Shopee: Notebook ASUS TUF Gamer A16 FA607NUQ NVIDIA RTX 4050 AMD Ryzen 7 8GB R",
+          "Carrefour: Notebook Asus Tuf Gamer A16 Fa607nuq Nvidia Rtx 4050 Amd Ryzen 7 16Gb ",
+          "Mercado Livre: Notebook ASUS TUF Gamer A16 FA607NUQ NVIDIA RTX 4050 AMD Ryzen 7 8GB R",
+          "Fast Shop: Notebook ASUS TUF Gamer A16 FA607NUQ NVIDIA RTX 4050 AMD Ryzen 7 8GB R",
+          "Pontofrio.com: Notebook ASUS TUF Gamer A16 FA607NUQ NVIDIA RTX 4050 AMD Ryzen 7 16GB ",
+          "Americanas.com: Notebook ASUS TUF Gamer A16 FA607NUQ NVIDIA RTX 4050 AMD Ryzen 7 8GB R",
+          "Americanas.com: Notebook ASUS TUF Gamer A16 FA607NUQ NVIDIA RTX 4050 AMD Ryzen 7 16GB ",
+          "Extra: Notebook ASUS TUF Gamer A16 FA607NUQ NVIDIA RTX 4050 AMD Ryzen 7 16GB ",
+          "Extra: Notebook ASUS TUF Gamer A16 FA607NUQ NVIDIA RTX 4050 AMD Ryzen 7 8GB R"
+        ]
+      },
+      {
+        "modelo": "A16",
+        "ficha": "Notebook ASUS TUF A16 AMD Ryzen 7 170 16 GB 512 GB RTX 4050 6 GB 16\" WUXGA 144 Hz Windows 11",
+        "lojas": 1,
+        "aceitas": [],
+        "recusadas": [
+          "Mercado Livre: Notebook ASUS TUF A16 AMD Ryzen 7 170 16 GB 512 GB RTX 4050 6 GB 16\" W"
+        ]
+      },
+      {
+        "modelo": "A16",
+        "ficha": "Notebook Gamer Asus Tuf Gaming A16 Fa607nuq Amd",
+        "lojas": 1,
+        "aceitas": [],
+        "recusadas": [
+          "Mercado Livre: Notebook Gamer Asus Tuf Gaming A16 Fa607nuq Amd"
+        ]
+      },
+      {
+        "modelo": "F16",
+        "resultadosDaBusca": 21,
+        "titulos": [
+          "Notebook ASUS TUF Gaming F16 Intel Core 5 210H NVIDIA RTX 4050",
+          "Notebook ASUS TUF Gaming F16 FX607VU Rtx4050 Intel Core 5 210H 8GB Ram",
+          "Notebook ASUS TUF Gaming F16 Intel Core i7",
+          "Notebook Asus TUF Gaming F16 Intel Core 5 16GB",
+          "Notebook ASUS TUF Gaming F16 FX607VU-RL054 Mecha Gray + Mouse ROG GX1000 Prata + Fone de Ouvido ROG Cetra Core",
+          "Notebook Gamer Asus TUF Gaming F16 Intel Core 5 8GB 512GB SSD 16 RTX 4050 6GB FX607VU-ES51 - Cinza",
+          "Notebook Gamer ASUS TUF Gaming F16 Intel Core 5 210H 512GB SSD RTX 3050",
+          "Laptop ASUS TUF Gaming F16 FX607VU-TU486",
+          "Notebook Gamer ASUS TUF Gaming A16 AMD Ryzen 7 RTX 4050 16GB RAM",
+          "Computador Portátil Asus Tuf Gaming F16 16 Fhd+ I7 Rtx 4050",
+          "ASUS TUF Gaming F16 FX607VJ NVIDIA RTX 3050 Gaming Laptop 16\" FHD+ 144Hz Intel",
+          "Asus Laptop Gaming Tuf Gaming F16 Fx607vj-rl009 16 Ultra 5-210h/16gb/512gb Ssd/rtx 3050"
+        ]
+      },
+      {
+        "modelo": "F16",
+        "ficha": "Notebook ASUS TUF Gaming F16 Intel Core 5 210H NVIDIA RTX 4050",
+        "lojas": 13,
+        "aceitas": [
+          "Shopee:provavel",
+          "Carrefour:verificado",
+          "connectbrasilia.com.br:provavel",
+          "connectbrasilia.com.br:incerto",
+          "connectbrasilia.com.br:incerto"
+        ],
+        "recusadas": [
+          "Amazon.com.br - Retail: Notebook ASUS TUF Gaming F16, Intel Core 5, RTX4050, 16 GB, 512 GB, Ke",
+          "Magalu: Notebook ASUS TUF Gaming F16 FX607VU.RL385 Intel Core 5 210H NVIDIA RT",
+          "Mercado Livre: Computador Portátil Asus Tuf F16 Rtx 4050 16 Fhd+ Ssd De 51",
+          "Horizon Play: Notebook Gamer Asus TUF Gaming F16 Intel Core 5 8GB 512GB SSD 16 RTX 4",
+          "Foxti.com.br: ASUS TUF Gaming F16 FX607 FX607VU-ES51 Core 5 210H 8GB 512GB SSD 16-in",
+          "Mercado Livre: Computador Portátil Asus Tuf F16 Rtx 4050 16 Gb De Ram 1 Tb",
+          "Mercado Livre: Notebook ASUS TUF Gamer F16 FX607VU NVIDIA RTX 4050 Intel Core 5 210H ",
+          "KaBuM!: Notebook Asus Tuf Gamer F16 Fx607vu Nvidia RTX 4050 Intel Core 5 210h "
+        ]
+      },
+      {
+        "modelo": "F16",
+        "ficha": "Notebook ASUS TUF Gaming F16 Intel Core i7",
+        "lojas": 3,
+        "aceitas": [],
+        "recusadas": [
+          "Amazon.com.br - Retail: Notebook ASUS TUF Gaming F16 Intel Core i7, RTX 4050, 8 GB, 512 GB SSD",
+          "KaBuM!: Notebook Gamer ASUS TUF Gaming F16 Intel Core i7, GeForce RTX 4050, 8 ",
+          "Shopee: Notebook ASUS TUF Gaming F16 i7 RTX4050 8GB RAM 512GB KeepOS"
+        ]
+      },
+      {
+        "modelo": "F16",
+        "ficha": "Notebook Asus TUF Gaming F16 Intel Core 5 16GB",
+        "lojas": 8,
+        "aceitas": [
+          "Pichau:verificado",
+          "Shopee:verificado",
+          "HD Store:verificado"
+        ],
+        "recusadas": [
+          "Hardstore Informática: Notebook Gamer ASUS TUF Gaming F16 FX607VU - Intel Core 5 210H, 16GB D",
+          "KaBuM!: Notebook Asus Tuf Gaming F16 Fx607vu RTX4050 Intel Core 5 210h 16gb Ra",
+          "Mercado Livre: Notebook ASUS TUF Gaming F16, Intel Core 5, NVIDIA RTX 4050, 16GB RAM,",
+          "Oficina dos Bits: Notebook Asus TUF Gaming FX607VU-RL053W - Intel Core 5 210H, RAM 16GB,",
+          "WebContinental: Notebook Gamer FX607VU-RL053W Intel Core I5 16GB 512GB SSD Tela 16 Ful"
+        ]
+      },
+      {
+        "modelo": "F16",
+        "ficha": "Laptop ASUS TUF Gaming F16 FX607VU-TU486",
+        "lojas": 1,
+        "aceitas": [],
+        "recusadas": [
+          "Desertcart.ae: Tuf Gaming F16 Fx607 Vu Gaming Laptop | Intel Core 5 210 H | Nvidia Ge"
+        ]
+      }
+    ]
   },
   "erros": []
 }

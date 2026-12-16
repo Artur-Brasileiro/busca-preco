@@ -111,24 +111,10 @@
       "precoParcelado": null,
       "parcelamento": null,
       "link": "https://shopee.com.br/product/1644527155/58200156903?gads_t_sig=gqRjZGVrxHCFomtpsTE0MjUxOnRzc19zZGtfa2V5omt20QACpGFsZ2_SAAAAZKNkZWvAomN0xEAAAAAM31JqtUoXAQ6t661YDwbEuEXxXXs0wOWI8zgVC6SnOgWZ6_nwozyqAcOpVBQS7VhSs0jUQRTWFahOt3GxqmNpcGhlcnRleHTEdAAAAAx7eMksdSV-H_rXz5wWRPotophy3JNTGI5RUisGGQVewMlBYL-8OR8bh-oOY3T99ppztmkbb1XQgyzsxg5q1ka_Zlxjc2sPIy6MsuBvh5jP9rO30LVdy5TMAoUfnMavy6JJX9dE6ltp3WzPfLWM6hLR"
-    },
-    {
-      "fonte": "Google Shopping",
-      "status": "provavel",
-      "versao": null,
-      "nomeVersao": null,
-      "modelo": "F16",
-      "loja": "Desertcart.ae",
-      "titulo": "Tuf Gaming F16 Fx607 Vu Gaming Laptop | Intel Core 5 210 H | Nvidia Ge Force Rtx 4050 | 16 Gb Ram | 512 Gb Ssd | 16.0\" 144 Hz Wuxga Screen | Windows 1",
-      "precoVista": 10906.21,
-      "vistaConfirmada": false,
-      "precoParcelado": null,
-      "parcelamento": null,
-      "link": "https://www.desertcart.ae/products/873518467-tuf-gaming-f16-fx607vu-gaming-laptop-intel-core-5-210h-nvidia-geforce-rtx-4050-16gb-ram-512gb-ssd-16-0-144hz-wuxga-screen-windows-11"
     }
   ],
   "erros": [],
-  "atualizadoEm": "2026-12-16T14:38:23.014Z",
+  "atualizadoEm": "2026-12-16T14:40:22.670Z",
   "monitor": {
     "ativo": false,
     "alvo": null
@@ -136,10 +122,10 @@
   "fontes": {
     "lojas": {
       "lidas": 2,
-      "total": 15
+      "total": 6
     },
     "google": {
-      "ofertas": 9,
+      "ofertas": 8,
       "consultas": 10
     }
   }
