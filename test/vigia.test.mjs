@@ -39,3 +39,26 @@ assert.deepEqual([o.precoVista, o.vistaConfirmada, o.precoParcelado, o.cupom, o.
   [6999, true, 7999, "TUF300", "Mercado Livre", "https://meli.la/AbC"]);
 
 console.log("ok — vigia passou");
+
+// ---- Mensagens reais dos canais ----
+const real = (texto, links = []) => detalhesDaOferta({ texto, links });
+const pick = (o) => [o.precoVista, o.vistaConfirmada, o.precoParcelado, o.parcelamento, o.cupom];
+
+// @jptechnotebooks
+assert.deepEqual(pick(real("Notebook GAMER Acer Nitro V16 RTX 5060 (VERSÃO COM 16GB RAM)\n\n-Core 5 210H\n-16GB RAM (EXPANSÍVEL)\n\nPOR: 6929 REAIS (NO PIX)\nOU 7699 EM ATE 12X S/JUROS\n\nLINK: https://eioferta.com.br/x")),
+  [6929, true, 7699, "12x", null]);
+assert.deepEqual(pick(real("PARCELADO🔥🔥\n\nNotebook GAMER Acer Nitro V16 RTX 5050\n\nPOR: 6949 REAIS\nEM ATÉ 12X SEM JUROS\n\nRESGATE O CUPOM DO ANÚNCIO ou USE O CUPOM: ULTIMODOANO")),
+  [null, false, 6949, "12x", "ULTIMODOANO"]);
+assert.deepEqual(pick(real("Notebook Gamer Acer Nitro V15 RTX 4050 🔥🔥\n-8GB DDR5 (expansível)\n\nPOR: 4769 REAIS (PIX)\n\nCUPOM: RETRIVYA")),
+  [4769, true, null, null, "RETRIVYA"]);
+// @qualnotebook
+const qual = real("🔖 𝙲𝚄𝙿𝙾𝙼 𝙴𝚂𝙿𝙴𝙲𝙸𝙰𝙻 🔖\n\n==========\n💻 Acer Aspire Nitro V16 ANV16-I31-58MM\n==========\nCore 5-210H (Série 2) | GeForce RTX 5060\nRAM 8 GB | SSD 512 GB | Linux\n\nde R$ 6839\n✅ Por R$ 6.649 à vista c/ CUPOM\n\n👇 Use este código no 🛒 carrinho:\nTECHMELIHJ\n\nVer na loja:\n▶️ https://qual.not.br/9wksadkw");
+assert.deepEqual(pick(qual), [6649, true, null, null, "TECHMELIHJ"]);
+assert.equal(qual.titulo, "Acer Aspire Nitro V16 ANV16-I31-58MM");
+assert.deepEqual(pick(real("💻 Lenovo IdeaPad Slim 3 83TYS01300\n\n✅ Por R$ 3.499 \n✅ até 10x de R$ 349 SEM JUROS \nou 12x para PRIME")),
+  [3499, false, 3490, "10x de R$ 349,00", null]);
+// "RAM 8 GB" (formato do Qual Notebook) é proibido para o TUF
+assert.equal(bate("💻 ASUS TUF Gaming A16 FA607NUQ\nRyzen 7 | GeForce RTX 4050\nRAM 8 GB | SSD 512 GB").bate, false);
+assert.equal(bate("💻 ASUS TUF Gaming F16 FX607VU\nCore 5 210H | GeForce RTX 4050\nRAM 16 GB | SSD 512 GB").bate, true);
+
+console.log("ok — mensagens reais passaram");

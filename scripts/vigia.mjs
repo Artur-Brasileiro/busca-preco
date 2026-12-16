@@ -39,8 +39,10 @@ async function enviarWhatsApp(texto) {
 
 function montarAviso(desejo, o, conf) {
   const linhas = [`🔔 *${desejo.nome}*`, "", o.titulo];
-  if (o.preco != null) {
-    let p = `💰 ${formatarReais(o.preco)}${o.precoVista != null && o.vistaConfirmada ? " no Pix/à vista" : ""}`;
+  if (o.precoVista == null && o.precoParcelado != null) {
+    linhas.push(`💰 ${formatarReais(o.precoParcelado)} em ${o.parcelamento || "parcelas"}`);
+  } else if (o.preco != null) {
+    let p = `💰 ${formatarReais(o.preco)}${o.vistaConfirmada ? " no Pix/à vista" : ""}`;
     if (o.precoParcelado && o.precoVista && o.precoParcelado > o.precoVista + 1) p += ` · ou ${formatarReais(o.precoParcelado)} em ${o.parcelamento}`;
     linhas.push(p);
   } else {
