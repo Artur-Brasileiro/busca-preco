@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Busca Preço</title>
+<style>
+  :root {
+    --bg: #0f1012; --card: #17191c; --linha: #26292e; --texto: #e9eaec;
+    --fraco: #9a9ea6; --acento: #f5b301; --verde: #3ecf8e; --erro: #ff6b6b;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--texto);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 18px 60px; }
+  h1 { margin: 0; font-size: 26px; letter-spacing: -0.02em; }
+  h1 span { color: var(--acento); }
+  .sub { color: var(--fraco); margin: 4px 0 24px; font-size: 14px; }
+  a { color: var(--acento); }
+
+  .controles { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 22px; }
+  .chip { border: 1px solid var(--linha); background: var(--card); color: var(--texto);
+    padding: 8px 14px; border-radius: 999px; cursor: pointer; font: inherit; font-size: 14px; }
+  .chip[aria-pressed="true"] { border-color: var(--acento); color: var(--acento); }
+  .botao { margin-left: auto; background: var(--acento); color: #111; border: 0;
+    padding: 10px 20px; border-radius: 10px; font: inherit; font-weight: 700; cursor: pointer; }
+  .botao:disabled { opacity: .55; cursor: wait; }
+  .botao.leve { margin: 0; background: transparent; color: var(--acento); border: 1px solid var(--acento); padding: 7px 14px; }
+
+  .destaque { background: linear-gradient(135deg, #22200f, var(--card) 60%);
+    border: 1px solid #4a3d0a; border-radius: 16px; padding: 22px; margin-bottom: 18px; }
+  .destaque .rotulo { color: var(--acento); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+  .destaque .preco { font-size: 40px; font-weight: 800; letter-spacing: -0.03em; margin: 4px 0; font-variant-numeric: tabular-nums; }
+  .destaque .info { color: var(--fraco); font-size: 14px; }
+  .destaque a.ir { display: inline-block; margin-top: 14px; color: #111; background: var(--acento);
+    padding: 8px 16px; border-radius: 8px; text-decoration: none; font-weight: 700; }
+
+  .lista { background: var(--card); border: 1px solid var(--linha); border-radius: 16px; overflow: hidden; }
+  .oferta { display: grid; grid-template-columns: 1fr auto; gap: 4px 14px;
+    padding: 14px 18px; border-top: 1px solid var(--linha); text-decoration: none; color: inherit; }
+  .oferta:first-child { border-top: 0; }
+  .oferta:hover { background: #1d2024; }
+  .oferta .loja { font-weight: 650; }
+  .oferta .preco { font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+  .oferta .titulo { grid-column: 1 / -1; color: var(--fraco); font-size: 13px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tag { font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 6px; margin-left: 6px;
+    border: 1px solid var(--linha); color: var(--fraco); vertical-align: 1px; }
+  .tag.barato { color: var(--verde); border-color: #1f5a41; }
+
+  .aviso { padding: 12px 16px; border-radius: 10px; margin-bottom: 16px; font-size: 14px; }
+  .aviso.erro { background: #2a1416; color: var(--erro); border: 1px solid #5a2328; }
+  .aviso.info { background: var(--card); color: var(--fraco); border: 1px solid var(--linha); }
+  .rodape { color: var(--fraco); font-size: 13px; margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+  .vazio { color: var(--fraco); text-align: center; padding: 40px 10px; }
+
+  #config { background: var(--card); border: 1px solid var(--linha); border-radius: 14px; padding: 18px; margin-bottom: 18px; }
+  #config h2 { font-size: 16px; margin: 0 0 6px; }
+  #config p, #config ol { color: var(--fraco); font-size: 14px; margin: 6px 0; }
+  #config input { width: 100%; margin: 10px 0; padding: 10px 12px; border-radius: 8px;
+    border: 1px solid var(--linha); background: var(--bg); color: var(--texto); font: inherit; }
+  .linha-botoes { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+  #historico h2 { font-size: 16px; margin: 34px 0 10px; }
+  #historico svg { width: 100%; height: auto; background: var(--card); border: 1px solid var(--linha); border-radius: 12px; }
+  .legenda { display: flex; gap: 16px; font-size: 13px; color: var(--fraco); margin-top: 6px; }
+  .legenda i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Busca <span>Preço</span></h1>
+  <p class="sub">ASUS TUF A16 (FA607NUQ) e F16 (FX607VU) · RTX 4050 · 16GB RAM · preços do Google Shopping</p>
+
+  <div class="controles">
+    <button class="chip" data-modelo="A16" aria-pressed="true">TUF A16</button>
+    <button class="chip" data-modelo="F16" aria-pressed="true">TUF F16</button>
+    <button class="botao" id="buscar">Buscar agora</button>
+  </div>
+
+  <section id="config" hidden>
+    <h2>Liberar o botão "Buscar agora"</h2>
+    <p>O botão pede ao GitHub para rodar a busca. Para isso, este navegador precisa de um token seu, que fica salvo só aqui.</p>
+    <ol>
+      <li>Abra <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a></li>
+      <li>Em <b>Repository access</b>, escolha <b>Only select repositories</b> → <b>busca-preco</b></li>
+      <li>Em <b>Permissions → Actions</b>, escolha <b>Read and write</b>. Não precisa de mais nada.</li>
+      <li>Gere o token e cole aqui:</li>
+    </ol>
+    <input id="token" type="password" placeholder="github_pat_..." autocomplete="off">
+    <div class="linha-botoes">
+      <button class="botao leve" id="salvarToken">Salvar e buscar</button>
+      <span style="color:var(--fraco);font-size:13px">ou rode pelo GitHub: <a id="linkActions" target="_blank" rel="noopener">Actions → Run workflow</a></span>
+    </div>
+  </section>
+
+  <div id="avisos"></div>
+  <div id="resultado"><div class="vazio">Carregando…</div></div>
+  <div class="rodape" id="rodape"></div>
+  <section id="historico" hidden></section>
+</main>
+
+<script>
+const REPO = "Artur-Brasileiro/busca-preco";
+const WORKFLOW = "buscar.yml";
+const URL_ACTIONS = `https://github.com/${REPO}/actions/workflows/${WORKFLOW}`;
+const CHAVE_TOKEN = "busca-preco-token";
+
+const DEMO = { atualizadoEm: new Date().toISOString(), erros: [], monitor: { ativo: false }, demo: true, ofertas: [
+  { modelo: "A16", modeloNome: "TUF Gaming A16", titulo: "Notebook ASUS TUF Gaming A16 FA607NUQ RTX 4050 Ryzen 7 16GB 512GB (EXEMPLO)", loja: "Loja Exemplo A", preco: 6899.9, link: null },
+  { modelo: "F16", modeloNome: "TUF Gaming F16", titulo: "Notebook ASUS TUF Gaming F16 FX607VU Core 5 210H RTX 4050 16GB (EXEMPLO)", loja: "Loja Exemplo B", preco: 7249, link: null },
+  { modelo: "A16", modeloNome: "TUF Gaming A16", titulo: "Notebook ASUS TUF A16 FA607NUQ RTX 4050 16GB Windows 11 (EXEMPLO)", loja: "Loja Exemplo C", preco: 7394.15, link: null },
+]};
+
+const $ = (id) => document.getElementById(id);
+const fmt = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const linkSeguro = (u) => (/^https?:\/\//i.test(u || "") ? u : null);
+const dormir = (ms) => new Promise((r) => setTimeout(r, ms));
+const dataHora = (iso) => new Date(iso).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
+$("linkActions").href = URL_ACTIONS;
+
+function lerToken() { try { return localStorage.getItem(CHAVE_TOKEN); } catch { return null; } }
+function gravarToken(t) { try { t ? localStorage.setItem(CHAVE_TOKEN, t) : localStorage.removeItem(CHAVE_TOKEN); } catch {} }
+
+// ---------- filtros A16 / F16 ----------
+const chips = [...document.querySelectorAll(".chip")];
+let dadosAtuais = null;
+chips.forEach((c) => c.addEventListener("click", () => {
+  const ligado = c.getAttribute("aria-pressed") === "true";
+  if (ligado && chips.filter((x) => x.getAttribute("aria-pressed") === "true").length === 1) return;
+  c.setAttribute("aria-pressed", String(!ligado));
+  if (dadosAtuais) mostrar(dadosAtuais);
+}));
+
+// ---------- dados ----------
+async function carregarPrecos() {
+  const r = await fetch(`data/precos.json?t=${Date.now()}`, { cache: "no-store" });
+  if (!r.ok) throw new Error("Não consegui ler os preços salvos.");
+  return r.json();
+}
+
+function mostrar(dados, extraAviso = "") {
+  dadosAtuais = dados;
+  const ativos = chips.filter((c) => c.getAttribute("aria-pressed") === "true").map((c) => c.dataset.modelo);
+  const ofertas = (dados.ofertas || []).filter((o) => ativos.includes(o.modelo));
+
+  let avisos = extraAviso;
+  if (dados.demo) avisos += `<div class="aviso info">Modo exemplo: lojas e preços inventados.</div>`;
+  if (dados.erros?.length) avisos += `<div class="aviso erro">${esc(dados.erros.join(" · "))}</div>`;
+  $("avisos").innerHTML = avisos;
+
+  if (!dados.atualizadoEm) {
+    $("resultado").innerHTML = `<div class="vazio">Ainda não houve nenhuma busca. Clique em <b>Buscar agora</b>.<br>
+      <a href="?demo=1">Ver a página com dados de exemplo</a></div>`;
+  } else if (!ofertas.length) {
+    $("resultado").innerHTML = `<div class="vazio">Nenhuma oferta com RTX 4050 e 16GB encontrada na última busca.</div>`;
+  } else {
+    const melhor = ofertas[0];
+    const menorPorModelo = {};
+    ofertas.forEach((o) => { if (!(o.modelo in menorPorModelo)) menorPorModelo[o.modelo] = o; });
+    const ir = linkSeguro(melhor.link);
+    $("resultado").innerHTML = `
+      <div class="destaque">
+        <div class="rotulo">Mais barato na última busca</div>
+        <div class="preco">${fmt(melhor.preco)}</div>
+        <div class="info"><b>${esc(melhor.loja)}</b> · ${esc(melhor.modeloNome)}${melhor.entrega ? " · " + esc(melhor.entrega) : ""}</div>
+        ${ir ? `<a class="ir" href="${esc(ir)}" target="_blank" rel="noopener">Ir para a loja →</a>` : ""}
+      </div>
+      <div class="lista">
+        ${ofertas.map((o) => {
+          const href = linkSeguro(o.link);
+          const barato = menorPorModelo[o.modelo] === o;
+          return `<a class="oferta" ${href ? `href="${esc(href)}" target="_blank" rel="noopener"` : ""}>
+            <span class="loja">${esc(o.loja)}<span class="tag ${barato ? "barato" : ""}">${o.modelo}${barato ? " · menor" : ""}</span></span>
+            <span class="preco">${fmt(o.preco)}</span>
+            <span class="titulo" title="${esc(o.titulo)}">${esc(o.titulo)}</span>
+          </a>`;
+        }).join("")}
+      </div>`;
+  }
+
+  const partes = [];
+  if (dados.atualizadoEm) partes.push(`Última busca: ${dataHora(dados.atualizadoEm)}`, `${ofertas.length} ofertas`);
+  const m = dados.monitor;
+  if (m) partes.push(m.ativo ? `Monitor ligado${m.alvo ? ` · aviso abaixo de ${fmt(m.alvo)}` : ""}` : "Monitor desligado");
+  if (lerToken()) partes.push(`<a href="#" id="esquecer">esquecer token deste navegador</a>`);
+  $("rodape").innerHTML = partes.map((p) => `<span>${p}</span>`).join("");
+  $("esquecer")?.addEventListener("click", (e) => { e.preventDefault(); gravarToken(null); mostrar(dadosAtuais); });
+}
+
+// ---------- botão "Buscar agora" (dispara o GitHub Actions) ----------
+async function api(caminho, token, opcoes = {}) {
+  const r = await fetch(`https://api.github.com/repos/${REPO}${caminho}`, {
+    ...opcoes,
+    headers: { Accept: "application/vnd.github+json", Authorization: `Bearer ${token}`,
+      "X-GitHub-Api-Version": "2022-11-28", ...(opcoes.headers || {}) },
+  });
+  if (r.status === 401) throw new Error("Token inválido ou expirado. Gere outro.");
+  if (r.status === 403 || r.status === 404) throw new Error("O token não tem permissão de Actions (Read and write) no repositório busca-preco.");
+  if (!r.ok) throw new Error(`GitHub respondeu ${r.status}`);
+  return r.status === 204 ? null : r.json();
+}
+
+function status(texto) { $("buscar").textContent = texto; }
+
+async function buscarAgora() {
+  const token = lerToken();
+  if (!token) { $("config").hidden = false; $("token").focus(); return; }
+
+  $("buscar").disabled = true;
+  const inicio = Date.now();
+  try {
+    status("Pedindo a busca…");
+    await api(`/actions/workflows/${WORKFLOW}/dispatches`, token, { method: "POST", body: JSON.stringify({ ref: "main" }) });
+
+    let run = null;
+    while (Date.now() - inicio < 5 * 60_000) {
+      await dormir(5000);
+      const { workflow_runs } = await api(`/actions/workflows/${WORKFLOW}/runs?event=workflow_dispatch&per_page=5`, token);
+      run = workflow_runs.find((w) => Date.parse(w.created_at) >= inicio - 15_000) || run;
+      if (!run) { status("Na fila…"); continue; }
+      if (run.status !== "completed") { status("Buscando nas lojas…"); continue; }
+      break;
+    }
+    if (!run || run.status !== "completed") throw new Error("Está demorando. Veja o andamento no GitHub Actions.");
+    if (run.conclusion !== "success") throw new Error(`A busca falhou no GitHub. <a href="${run.html_url}" target="_blank" rel="noopener">Ver detalhes</a>`);
+
+    status("Publicando…");
+    for (let i = 0; i < 24; i++) {
+      const d = await carregarPrecos();
+      const quando = Date.parse(d.atualizadoEm || 0) || Date.parse(d.tentativaEm || 0);
+      if (quando >= inicio - 60_000) { mostrar(d); carregarHistorico(); return; }
+      await dormir(5000);
+    }
+    mostrar(await carregarPrecos(), `<div class="aviso info">A busca terminou, mas o site ainda não atualizou. Recarregue em 1 minuto.</div>`);
+  } catch (e) {
+    $("avisos").innerHTML = `<div class="aviso erro">${e.message.includes("<a ") ? e.message : esc(e.message)}</div>`;
+  } finally {
+    $("buscar").disabled = false;
+    status("Buscar agora");
+  }
+}
+
+$("salvarToken").addEventListener("click", () => {
+  const t = $("token").value.trim();
+  if (!t) return;
+  gravarToken(t);
+  $("token").value = "";
+  $("config").hidden = true;
+  buscarAgora();
+});
+$("buscar").addEventListener("click", buscarAgora);
+
+// ---------- histórico ----------
+async function carregarHistorico() {
+  try {
+    const h = await (await fetch(`data/historico.json?t=${Date.now()}`, { cache: "no-store" })).json();
+    if (Array.isArray(h) && h.length >= 2) desenharHistorico(h);
+  } catch {}
+}
+
+function desenharHistorico(h) {
+  const W = 720, H = 200, P = 34;
+  const series = { A16: "#f5b301", F16: "#5aa9ff" };
+  const valores = h.flatMap((p) => ["A16", "F16"].map((m) => p[m]?.preco).filter(Boolean));
+  const min = Math.min(...valores), max = Math.max(...valores);
+  const y = (v) => H - P - ((v - min) / ((max - min) || 1)) * (H - 2 * P);
+  const x = (i) => P + (i / (h.length - 1)) * (W - 2 * P);
+  const linhas = Object.entries(series).map(([m, cor]) => {
+    const pts = h.map((p, i) => (p[m]?.preco ? `${x(i)},${y(p[m].preco)}` : null)).filter(Boolean);
+    return pts.length > 1 ? `<polyline fill="none" stroke="${cor}" stroke-width="2" points="${pts.join(" ")}"/>` : "";
+  }).join("");
+  const data = (d) => new Date(d).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" });
+  $("historico").hidden = false;
+  $("historico").innerHTML = `
+    <h2>Histórico do menor preço</h2>
+    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Histórico de preços">
+      <text x="${P}" y="20" fill="#9a9ea6" font-size="12">${fmt(max)}</text>
+      <text x="${P}" y="${H - 8}" fill="#9a9ea6" font-size="12">${fmt(min)}</text>
+      <text x="${W - P}" y="${H - 8}" fill="#9a9ea6" font-size="12" text-anchor="end">${data(h[0].data)} → ${data(h.at(-1).data)}</text>
+      ${linhas}
+    </svg>
+    <div class="legenda"><span><i style="background:${series.A16}"></i>TUF A16</span><span><i style="background:${series.F16}"></i>TUF F16</span></div>`;
+}
+
+// ---------- início ----------
+(async () => {
+  if (new URLSearchParams(location.search).get("demo") === "1") return mostrar(DEMO);
+  try { mostrar(await carregarPrecos()); } catch (e) {
+    $("resultado").innerHTML = `<div class="vazio">${esc(e.message)}</div>`;
+  }
+  carregarHistorico();
+})();
+</script>
+</body>
+</html>
