@@ -15,6 +15,7 @@ O GitHub Pages só serve arquivos e não roda código no servidor. Por isso quem
    - ✅ Verificado: **RL019W / RL167** (A16 16GB) ou **RL053W / RL385 / RL007W** (F16 16GB).
    - ❌ Descartado: **RL035 / RL054 / RL008** (8GB), RAM diferente, V16, acessórios, usados, lojas estrangeiras e esgotados.
    - ❔ "Não confirmado": diz 16GB mas não tem código. Aparece separado na página.
+   - **Telegram** (`lib/telegram.mjs` + `canais.json`): lê a versão web pública dos canais (`t.me/s/<canal>`) a cada 30 minutos (`.github/workflows/telegram.yml`), pega as mensagens dos últimos 7 dias que falam do TUF A16/F16 e extrai preço, cupom e link. Não gasta cota. Para acrescentar um canal público, coloque o nome dele em `canais.json`. Para desligar, crie a variável `TELEGRAM_ATIVO` = `false`.
 3. **Junção** (`lib/juntar.mjs`): uma oferta por loja e versão, com as verificadas primeiro.
 
 Cada busca gasta cerca de **8 consultas** da SerpAPI: 2 buscas + até 3 fichas por modelo. Para gastar menos, crie a variável `MAX_FICHAS` (ex.: `2`) em *Settings → Variables* e passe-a no `buscar.yml`. Lojas diretas não gastam nada.
@@ -42,6 +43,8 @@ O monitor roda sozinho às **9h e às 20h** e avisa no WhatsApp quando o preço 
    - Na aba **Variables**, crie `MONITOR_ATIVO` = `true` e `ALERTA_PRECO` = `6500` (o seu alvo).
 
 Para desligar, mude `MONITOR_ATIVO` para `false`. São 4 consultas por dia, cerca de 120 por mês, além das suas buscas manuais. Confira se cabe no seu plano da SerpAPI.
+
+Com o monitor ligado, o Telegram também avisa no WhatsApp quando uma promoção nova ficar abaixo do alvo, uma vez por mensagem. Isso vale para as verificadas e para as que dizem 16GB sem o código.
 
 ## Se algo der errado
 - **Mensagem de erro no site:** a chave acabou, está errada, ou o limite do mês estourou. Confira no painel da SerpAPI.

@@ -69,6 +69,9 @@
     border: 1px solid var(--linha); background: var(--bg); color: var(--texto); font: inherit; }
   .linha-botoes { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 
+  #telegram h2 { font-size: 16px; margin: 34px 0 4px; }
+  #telegram .sub2 { color: var(--fraco); font-size: 13px; margin: 0 0 12px; }
+  .cupom { display: inline-block; font-size: 12px; font-weight: 700; color: var(--acento); border: 1px dashed var(--acento); border-radius: 6px; padding: 0 6px; margin-left: 6px; }
   #historico h2 { font-size: 16px; margin: 34px 0 10px; }
   #historico svg { width: 100%; height: auto; background: var(--card); border: 1px solid var(--linha); border-radius: 12px; }
   .legenda { display: flex; gap: 16px; font-size: 13px; color: var(--fraco); margin-top: 6px; }
@@ -105,6 +108,7 @@
   <div id="avisos"></div>
   <div id="resultado"><div class="vazio">Carregando…</div></div>
   <div class="rodape" id="rodape"></div>
+  <section id="telegram"></section>
   <section id="historico" hidden></section>
 </main>
 
@@ -272,7 +276,7 @@ async function buscarAgora() {
     for (let i = 0; i < 24; i++) {
       const d = await carregarPrecos();
       const quando = Date.parse(d.atualizadoEm || 0) || Date.parse(d.tentativaEm || 0);
-      if (quando >= inicio - 60_000) { mostrar(d); carregarHistorico(); return; }
+      if (quando >= inicio - 60_000) { mostrar(d); carregarHistorico(); carregarTelegram(); return; }
       await dormir(5000);
     }
     mostrar(await carregarPrecos(), `<div class="aviso info">A busca terminou, mas o site ainda não atualizou. Recarregue em 1 minuto.</div>`);
@@ -293,6 +297,33 @@ $("salvarToken").addEventListener("click", () => {
   buscarAgora();
 });
 $("buscar").addEventListener("click", buscarAgora);
+
+// ---------- Telegram ----------
+function tempoAtras(iso) {
+  const min = Math.round((Date.now() - Date.parse(iso)) / 60000);
+  if (min < 60) return `há ${min} min`;
+  if (min < 48 * 60) return `há ${Math.round(min / 60)} h`;
+  return `há ${Math.round(min / 1440)} dias`;
+}
+async function carregarTelegram() {
+  let d;
+  try { d = await (await fetch(`data/telegram.json?t=${Date.now()}`, { cache: "no-store" })).json(); } catch { return; }
+  const canais = (d.canais || []).map((c) => `<a href="https://t.me/s/${esc(c)}" target="_blank" rel="noopener">@${esc(c)}</a>`).join(", ");
+  const ofertas = d.ofertas || [];
+  const itens = ofertas.map((o) => {
+    const preco = o.precoVista ?? o.precoParcelado;
+    const loja = linkSeguro(o.link);
+    return `<div class="oferta">
+      <span class="loja">${esc(o.loja)}<span class="tag ${o.status === "verificado" ? "barato" : ""}">${o.modelo} · ${o.status === "verificado" ? "16GB ✓" : "confira a RAM"}</span><span class="tag fonte">@${esc(o.canal)} · ${o.data ? tempoAtras(o.data) : ""}</span></span>
+      <span class="preco">${fmt(preco)}<small>${o.precoVista != null ? (o.vistaConfirmada ? "à vista / Pix" : "preço") : "parcelado"}</small></span>
+      <span class="titulo" title="${esc(o.texto)}">${esc(o.nomeVersao || o.titulo)}${o.cupom ? `<span class="cupom">${esc(o.cupom)}</span>` : ""}</span>
+      <span class="parcelado">${loja ? `<a href="${esc(loja)}" target="_blank" rel="noopener">loja</a> · ` : ""}<a href="${esc(o.post)}" target="_blank" rel="noopener">mensagem</a></span>
+    </div>`;
+  }).join("");
+  $("telegram").innerHTML = `<h2>Promoções do Telegram</h2>
+    <p class="sub2">Últimos 7 dias em ${canais} · lido a cada 30 min · promoção relâmpago acaba rápido, confira na loja</p>
+    ${ofertas.length ? `<div class="lista">${itens}</div>` : `<div class="aviso info">Nenhuma promoção do TUF A16/F16 com RTX 4050 nesses canais nos últimos 7 dias.</div>`}`;
+}
 
 // ---------- histórico ----------
 async function carregarHistorico() {
@@ -328,6 +359,7 @@ function desenharHistorico(h) {
 
 // ---------- início ----------
 (async () => {
+  carregarTelegram();
   if (new URLSearchParams(location.search).get("demo") === "1") return mostrar(DEMO);
   try { mostrar(await carregarPrecos()); } catch (e) {
     $("resultado").innerHTML = `<div class="vazio">${esc(e.message)}</div>`;
