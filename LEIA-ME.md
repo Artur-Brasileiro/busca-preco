@@ -1,54 +1,68 @@
-# Busca Preço
+# Vigia de ofertas (Telegram → WhatsApp)
 
-Busca o **ASUS TUF A16 (FA607NUQ)** e o **TUF F16 (FX607VU)** com **RTX 4050 e 16GB** no Google Shopping e mostra onde está mais barato.
+A cada 5 minutos, um robô no GitHub Actions lê canais **públicos** de promoção do Telegram. Quando aparece uma oferta da sua **lista de desejos**, ele te manda mensagem no **WhatsApp**.
 
-Site: https://artur-brasileiro.github.io/busca-preco/
+```
+canais.json ──► lê as mensagens novas (t.me/s/<canal>, sem login)
+desejos.json ─► confere cada mensagem (palavras obrigatórias, proibidas, preço máximo)
+                └─► bateu? ──► WhatsApp (CallMeBot) com preço, cupom, loja e link
+```
 
-## Como funciona
+## Configurar o WhatsApp (uma vez só)
 
-O GitHub Pages só serve arquivos e não roda código no servidor. Por isso quem faz a busca é o **GitHub Actions** (`.github/workflows/buscar.yml` → `scripts/buscar.mjs`), em 3 partes:
+1. Salve nos contatos do celular o número do CallMeBot que aparece em https://www.callmebot.com/blog/free-api-whatsapp-messages/
+2. Mande para esse contato, pelo WhatsApp: `I allow callmebot to send me messages`
+3. Ele responde com a sua **apikey**.
+4. No GitHub, abra **Settings → Secrets and variables → Actions → New repository secret** e crie dois segredos:
+   - `WHATSAPP_NUMERO`: seu número com +55 e DDD, ex.: `+5562999999999`
+   - `CALLMEBOT_APIKEY`: a apikey que ele mandou
 
-1. **Coletores** trazem ofertas no mesmo formato:
-   - **Google Shopping** (`lib/google.mjs`): busca as fichas do Google e abre cada uma com a *Immersive Product API* da SerpAPI. Assim cada loja aparece com o título e o link do próprio anúncio, o preço à vista (campo `total`) e o parcelado (parcela × vezes).
-   - **Lojas diretas** (`lib/lojas.mjs` + `lista.json`): visita anúncios exatos e lê o preço no Pix e o parcelado direto da página. Hoje só **KaBuM!** e **Fast Shop** deixam o robô ler. Magalu, Casas Bahia, Pichau, Amazon e Mercado Livre bloqueiam, mas entram pelo Google.
-2. **Juiz** (`lib/versoes.mjs`): confere o código da versão no anúncio da loja.
-   - ✅ Verificado: **RL019W / RL167** (A16 16GB) ou **RL053W / RL385 / RL007W** (F16 16GB).
-   - ❌ Descartado: **RL035 / RL054 / RL008** (8GB), RAM diferente, V16, acessórios, usados, lojas estrangeiras e esgotados.
-   - ❔ "Não confirmado": diz 16GB mas não tem código. Aparece separado na página.
-   - **Telegram** (`lib/telegram.mjs` + `canais.json`): lê a versão web pública dos canais (`t.me/s/<canal>`) a cada 30 minutos (`.github/workflows/telegram.yml`), pega as mensagens dos últimos 7 dias que falam do TUF A16/F16 e extrai preço, cupom e link. Não gasta cota. Para acrescentar um canal público, coloque o nome dele em `canais.json`. Para desligar, crie a variável `TELEGRAM_ATIVO` = `false`.
-3. **Junção** (`lib/juntar.mjs`): uma oferta por loja e versão, com as verificadas primeiro.
+Para testar, abra **Actions → Vigia de ofertas → Run workflow**. O log mostra o que foi lido e se algum aviso saiu.
 
-Cada busca gasta cerca de **8 consultas** da SerpAPI: 2 buscas + até 3 fichas por modelo. Para gastar menos, crie a variável `MAX_FICHAS` (ex.: `2`) em *Settings → Variables* e passe-a no `buscar.yml`. Lojas diretas não gastam nada.
+## Lista de desejos (`desejos.json`)
 
-| Arquivo | O que é |
+```json
+[
+  {
+    "nome": "Notebook ASUS TUF A16 / F16 com RTX 4050 e 16GB",
+    "precisa":   ["tuf", "a16 | f16 | fa607 | fx607", "4050"],
+    "proibido":  ["8gb ram", "ram 8gb", "rl035", "3050", "usado"],
+    "precoMaximo": 7500,
+    "confirmaSe": ["rl019w", "rl053w", "16gb"]
+  }
+]
+```
+
+- **precisa**: todas as palavras têm que aparecer. `a | b` quer dizer "a **ou** b".
+- **proibido**: se qualquer uma aparecer, a mensagem é ignorada.
+- **precoMaximo**: ignora ofertas mais caras. Se a mensagem não tiver preço, ele avisa mesmo assim.
+- **precoMinimo** (opcional): ignora valores baixos, como acessórios.
+- **confirmaSe** (opcional): se aparecer, o aviso diz "✓ bate com a configuração". Se não aparecer, diz "⚠ confira".
+
+Maiúsculas, acentos e espaços não importam: "16 GB", "16gb" e "RTX4050" funcionam. Para vigiar outra coisa, acrescente outro bloco `{ ... }` na lista. Dá para editar direto no GitHub, pelo lápis ✏️.
+
+## Canais (`canais.json`)
+
+Lista com o nome de cada canal **público**, que é o que vem depois de `t.me/`:
+
+```json
+["qualnotebook", "jptechnotebooks"]
+```
+
+Funciona com qualquer canal que abra em `https://t.me/s/<nome>`. Grupos privados não funcionam neste modo.
+
+## Como funciona por dentro
+
+| Arquivo | O que faz |
 |---|---|
-| `site/index.html` | a página |
-| `lista.json` | anúncios exatos que o robô visita (cole novos aqui) |
-| `lib/versoes.mjs` | versões aceitas e códigos descartados |
-| `site/data/diagnostico.json` | o que cada fonte trouxe ou recusou, e por quê |
-| `test/filtro.test.mjs` | testes (`node test/filtro.test.mjs`) |
+| `.github/workflows/vigia.yml` | roda a cada 5 min (o GitHub às vezes atrasa para 10–15 min) |
+| `scripts/vigia.mjs` | lê os canais, confere a lista e manda o WhatsApp |
+| `lib/telegram.mjs` | lê a página do canal e extrai preço (Pix/parcelado), cupom, loja e link |
+| `lib/desejos.mjs` | confere uma mensagem contra um desejo |
+| `vigia/avisados.json` | mensagens já avisadas, para não repetir |
+| `.github/workflows/manter-vivo.yml` | um commit por mês para o GitHub não pausar o robô |
+| `test/vigia.test.mjs` | testes com mensagens reais dos canais (`node test/vigia.test.mjs`) |
 
-## Configuração (uma vez só)
-
-1. **Chave da SerpAPI:** em *Settings → Secrets and variables → Actions → New repository secret*, crie o segredo `SERPAPI_KEY`.
-2. **Botão "Buscar agora":** na primeira vez que você clicar, o site pede um token do GitHub (fine-grained, só para o repositório `busca-preco`, com permissão **Actions: Read and write**). O token fica salvo só naquele navegador.
-
-## Monitor + WhatsApp (depois)
-
-O monitor roda sozinho às **9h e às 20h** e avisa no WhatsApp quando o preço ficar igual ou abaixo do seu alvo. Ele não repete o mesmo aviso no mesmo dia, mas avisa de novo se o preço cair mais.
-
-1. **CallMeBot:** abra https://www.callmebot.com/blog/free-api-whatsapp-messages/, salve o número do bot nos seus contatos e mande para ele `I allow callmebot to send me messages`. Ele responde com a sua apikey.
-2. Em *Settings → Secrets and variables → Actions*:
-   - Na aba **Secrets**, crie `WHATSAPP_NUMERO` (ex.: `+5562999999999`) e `CALLMEBOT_APIKEY`.
-   - Na aba **Variables**, crie `MONITOR_ATIVO` = `true` e `ALERTA_PRECO` = `6500` (o seu alvo).
-
-Para desligar, mude `MONITOR_ATIVO` para `false`. São 4 consultas por dia, cerca de 120 por mês, além das suas buscas manuais. Confira se cabe no seu plano da SerpAPI.
-
-Com o monitor ligado, o Telegram também avisa no WhatsApp quando uma promoção nova ficar abaixo do alvo, uma vez por mensagem. Isso vale para as verificadas e para as que dizem 16GB sem o código.
-
-## Se algo der errado
-- **Mensagem de erro no site:** a chave acabou, está errada, ou o limite do mês estourou. Confira no painel da SerpAPI.
-- **"A busca falhou no GitHub":** clique em "Ver detalhes" para abrir o log na aba Actions.
-- **Anúncio errado aparecendo, ou um certo sumindo:** abra `site/data/diagnostico.json` para ver o motivo e ajuste as listas em `lib/versoes.mjs`.
-- **Os modelos mudaram** (ex.: RTX 5050): edite `VERSOES` e `MODELOS` em `lib/versoes.mjs`.
-- **O preço do Google pode ser o do Pix ou o parcelado.** Confirme sempre na loja antes de comprar.
+- Só avisa mensagens das **últimas 6 horas**, no máximo 6 avisos por rodada.
+- **Para pausar:** Actions → Vigia de ofertas → ⋯ → *Disable workflow*.
+- **Para simular sem mandar WhatsApp:** envie o código para o ramo `teste`. O resultado fica em `vigia/teste.json` daquele ramo.

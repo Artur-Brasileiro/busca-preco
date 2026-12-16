@@ -62,3 +62,7 @@ assert.equal(bate("💻 ASUS TUF Gaming A16 FA607NUQ\nRyzen 7 | GeForce RTX 4050
 assert.equal(bate("💻 ASUS TUF Gaming F16 FX607VU\nCore 5 210H | GeForce RTX 4050\nRAM 16 GB | SSD 512 GB").bate, true);
 
 console.log("ok — mensagens reais passaram");
+const q2 = real("Lançamento da marca com Cupom Exclusivo 🆕\n\n==========\n💻 Notebook XPTO 15 RTX 4050\n==========\n✅ Por R$ 4.909 no Pix\nAtive os cupons ✳️\n----------\nVer na loja");
+assert.equal(q2.titulo, "Notebook XPTO 15 RTX 4050");
+assert.equal(q2.cupom, null); // "----------" não é cupom
+console.log("ok — títulos e cupons passaram");
