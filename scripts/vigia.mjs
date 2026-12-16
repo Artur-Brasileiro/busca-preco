@@ -67,6 +67,7 @@ for (const canal of canais) {
   try {
     const msgs = await baixarCanal(canal, TESTE ? 6 : 2);
     r.mensagens = msgs.length;
+    if (TESTE) r.amostras = msgs.filter((m) => m.texto).slice(-4).map((m) => ({ post: m.post, texto: m.texto.slice(0, 500), links: m.links }));
     for (const m of msgs) {
       if (!m.data || Date.parse(m.data) < limite || !m.texto) continue;
       r.naJanela++;
