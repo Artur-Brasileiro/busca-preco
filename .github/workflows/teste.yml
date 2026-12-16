@@ -20,6 +20,7 @@ jobs:
       - name: Buscar preços
         env:
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+          MAX_FICHAS: "2"
         run: node scripts/buscar.mjs
       - name: Guardar resultado no ramo teste
         run: |
