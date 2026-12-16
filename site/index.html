@@ -78,7 +78,7 @@
 <body>
 <main>
   <h1>Busca <span>Preço</span></h1>
-  <p class="sub">ASUS TUF A16 (FA607NUQ) e F16 (FX607VU) · RTX 4050 · 16GB RAM · preços do Google Shopping</p>
+  <p class="sub">ASUS TUF A16 (FA607NUQ) e F16 (FX607VU) · RTX 4050 · 16GB RAM · Google Shopping + lojas · só conta a versão de 16GB confirmada</p>
 
   <div class="controles">
     <button class="chip" data-modelo="A16" aria-pressed="true">TUF A16</button>
@@ -153,11 +153,15 @@ const NOMES_STATUS = { verificado: "✓ versão 16GB confirmada", provavel: "diz
 
 function blocoPreco(o) {
   if (o.precoVista != null) {
-    return `${fmt(o.precoVista)}<small>${o.vistaConfirmada ? "à vista / Pix" : "preço"}</small>`;
+    const igual = o.precoParcelado != null && Math.abs(o.precoParcelado - o.precoVista) <= 1;
+    return `${fmt(o.precoVista)}<small>${o.vistaConfirmada ? "à vista / Pix" : igual ? "à vista ou parcelado" : "preço"}</small>`;
   }
   return `${fmt(o.precoParcelado)}<small>parcelado</small>`;
 }
 function linhaParcelado(o) {
+  if (o.precoVista != null && o.precoParcelado != null && Math.abs(o.precoParcelado - o.precoVista) <= 1 && o.parcelamento) {
+    return `mesmo preço em ${esc(o.parcelamento)}`;
+  }
   if (o.precoVista != null && o.precoParcelado != null && o.precoParcelado > o.precoVista + 1) {
     return `ou ${fmt(o.precoParcelado)}${o.parcelamento ? ` em ${esc(o.parcelamento)}` : " parcelado"}`;
   }
@@ -203,7 +207,7 @@ function mostrar(dados, extraAviso = "") {
         <div class="destaque">
           <div class="rotulo">Mais barato com 16GB confirmado</div>
           <div class="preco">${fmt(refPreco(melhor))}</div>
-          <div class="parc">${melhor.precoVista != null ? (melhor.vistaConfirmada ? "à vista / Pix" : "preço anunciado") : "parcelado"}${parc ? " · " + parc : ""}</div>
+          <div class="parc">${melhor.precoVista != null ? (melhor.vistaConfirmada ? "à vista / Pix" : (melhor.precoParcelado != null && Math.abs(melhor.precoParcelado - melhor.precoVista) <= 1) ? "sem desconto no Pix" : "preço anunciado") : "parcelado"}${parc ? " · " + parc : ""}</div>
           <div class="info"><b>${esc(melhor.loja)}</b> · ${esc(melhor.nomeVersao || melhor.modelo)} · via ${esc(melhor.fonte)}</div>
           ${ir ? `<a class="ir" href="${esc(ir)}" target="_blank" rel="noopener">Ir para a loja →</a>` : ""}
         </div>
