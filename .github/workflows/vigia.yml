@@ -1,0 +1,36 @@
+name: Vigia de ofertas
+
+# A cada 5 minutos lê os canais do canais.json e avisa no WhatsApp o que bater com o desejos.json.
+# Para pausar: Actions → "Vigia de ofertas" → ⋯ → Disable workflow.
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vigia
+  cancel-in-progress: false
+
+jobs:
+  vigiar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Ler canais e avisar
+        env:
+          WHATSAPP_NUMERO: ${{ secrets.WHATSAPP_NUMERO }}
+          CALLMEBOT_APIKEY: ${{ secrets.CALLMEBOT_APIKEY }}
+        run: node scripts/vigia.mjs
+      - name: Lembrar o que já foi avisado
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add vigia
+          git diff --cached --quiet || (git commit -m "Vigia: avisos enviados" && git push)

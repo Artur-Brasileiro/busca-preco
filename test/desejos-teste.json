@@ -1,0 +1,4 @@
+[
+  { "nome": "Notebook com RTX (teste amplo)", "precisa": ["notebook | laptop", "rtx"], "proibido": [] },
+  { "nome": "TUF (qualquer)", "precisa": ["tuf"], "proibido": [] }
+]

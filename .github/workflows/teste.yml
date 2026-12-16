@@ -1,6 +1,6 @@
 name: Teste (ramo teste)
 
-# Roda a busca completa no ramo "teste" sem publicar o site, para conferir as fontes.
+# Simulação: olha os últimos 7 dias, NÃO manda WhatsApp e grava vigia/teste.json no ramo "teste".
 on:
   push:
     branches: [teste]
@@ -16,15 +16,19 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node test/filtro.test.mjs && node test/telegram.test.mjs
-      # Teste do Telegram não gasta cota. Para testar o Google também, troque por: node scripts/buscar.mjs
-      - name: Ler Telegram (diagnóstico)
+      - run: node test/vigia.test.mjs
+      - name: Simular com a sua lista de desejos
         env:
-          DIAGNOSTICO: "1"
-        run: node scripts/telegram.mjs
+          TESTE: "1"
+        run: node scripts/vigia.mjs
+      - name: Simular com uma lista ampla (só para conferir a leitura de preços)
+        env:
+          TESTE: "1"
+          DESEJOS: test/desejos-teste.json
+        run: cp vigia/teste.json vigia/teste-desejos.json; node scripts/vigia.mjs
       - name: Guardar resultado no ramo teste
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site/data
+          git add vigia
           git diff --cached --quiet || (git commit -m "Resultado do teste" && git push)
