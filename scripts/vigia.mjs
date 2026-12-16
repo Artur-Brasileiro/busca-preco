@@ -73,7 +73,7 @@ for (const canal of canais) {
       for (const d of desejos) {
         const o = { ...detalhesDaOferta(m, { precoMinimo: d.precoMinimo || 0 }), post: m.post, canal, data: m.data };
         const conf = conferir(d, m.texto, o.preco);
-        if (conf.bate) encontrados.push({ desejo: d, oferta: o, conf });
+        if (conf.bate) encontrados.push({ desejo: d, oferta: o, conf, texto: m.texto });
       }
     }
   } catch (e) {
@@ -90,7 +90,7 @@ if (TESTE) {
   await salvar("vigia/teste.json", {
     data: new Date().toISOString(),
     relatorio,
-    encontrados: encontrados.map((e) => ({ desejo: e.desejo.nome, ...e.oferta, confirmado: e.conf.confirmado, aviso: montarAviso(e.desejo, e.oferta, e.conf) })),
+    encontrados: encontrados.map((e) => ({ desejo: e.desejo.nome, ...e.oferta, confirmado: e.conf.confirmado, aviso: montarAviso(e.desejo, e.oferta, e.conf), texto: e.texto })),
   });
   for (const e of encontrados) console.log("\n" + montarAviso(e.desejo, e.oferta, e.conf));
   process.exit(0);
