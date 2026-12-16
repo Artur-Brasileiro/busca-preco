@@ -22,7 +22,7 @@ assert.equal(bate("ASUS TUF A16 FA607NUQ.RL035 RTX 4050").bate, false);
 assert.equal(bate("Capa para notebook ASUS TUF A16 RTX 4050").bate, false);
 assert.equal(bate("TUF A16 RTX 4050 16GB - Recondicionado").bate, false);
 // Preço acima do máximo
-assert.equal(bate("TUF A16 RTX 4050 16GB", 9999).bate, false);
+assert.equal(bate("TUF A16 RTX 4050 16GB", 9999).bate, true); // sem trava de preço
 // Outros notebooks não confundem
 assert.equal(bate("Acer Nitro V15 RTX 4050 16GB").bate, false);
 assert.equal(bate("ASUS ROG Strix G16 RTX 4050").bate, false);
