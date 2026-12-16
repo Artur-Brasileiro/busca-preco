@@ -1,17 +1,16 @@
-// Roda dentro do GitHub Actions: busca os preços, grava site/data/*.json
+// Roda no GitHub Actions: junta todas as fontes, grava site/data/*.json
 // e (se configurado) manda aviso no WhatsApp pelo CallMeBot.
 import { readFile, writeFile, mkdir } from "node:fs/promises";
-import { buscarOfertas, formatarReais } from "../lib/precos.mjs";
+import { coletarGoogle } from "../lib/google.mjs";
+import { coletarLojas } from "../lib/lojas.mjs";
+import { juntarOfertas, precoReferencia } from "../lib/juntar.mjs";
+import { formatarReais } from "../lib/precos.mjs";
 
 const PASTA = new URL("../site/data/", import.meta.url);
 const UM_DIA = 24 * 60 * 60 * 1000;
 
-async function ler(nome, padrao) {
-  try {
-    return JSON.parse(await readFile(new URL(nome, PASTA), "utf8"));
-  } catch {
-    return padrao;
-  }
+async function ler(caminho, padrao) {
+  try { return JSON.parse(await readFile(caminho, "utf8")); } catch { return padrao; }
 }
 async function salvar(nome, dados) {
   await mkdir(PASTA, { recursive: true });
@@ -21,65 +20,71 @@ async function salvar(nome, dados) {
 async function enviarWhatsApp(texto) {
   const phone = process.env.WHATSAPP_NUMERO;
   const apikey = process.env.CALLMEBOT_APIKEY;
-  if (!phone || !apikey) {
-    console.log("WhatsApp não configurado (WHATSAPP_NUMERO / CALLMEBOT_APIKEY).");
-    return false;
-  }
-  const params = new URLSearchParams({ phone, text: texto, apikey });
-  const resp = await fetch(`https://api.callmebot.com/whatsapp.php?${params}`);
+  if (!phone || !apikey) return console.log("WhatsApp não configurado."), false;
+  const resp = await fetch(`https://api.callmebot.com/whatsapp.php?${new URLSearchParams({ phone, text: texto, apikey })}`);
   console.log("CallMeBot respondeu", resp.status);
   return resp.ok;
 }
 
 const agora = new Date().toISOString();
-const monitor = {
-  ativo: process.env.MONITOR_ATIVO === "true",
-  alvo: Number(process.env.ALERTA_PRECO) || null,
-};
-const anterior = await ler("precos.json", { ofertas: [] });
+const monitor = { ativo: process.env.MONITOR_ATIVO === "true", alvo: Number(process.env.ALERTA_PRECO) || null };
+const anterior = await ler(new URL("precos.json", PASTA), { ofertas: [] });
+const erros = [];
 
-const apiKey = process.env.SERPAPI_KEY;
-if (!apiKey) {
-  await salvar("precos.json", {
-    ...anterior,
-    erros: ["Falta cadastrar o segredo SERPAPI_KEY no GitHub (veja o LEIA-ME)."],
-    tentativaEm: agora,
-    monitor,
+// --- Coletor: lojas da lista (grátis) ---
+const lista = await ler(new URL("../lista.json", import.meta.url), []);
+const lojas = await coletarLojas(lista);
+const lidas = lojas.diagnostico.filter((d) => !d.erro).length;
+console.log(`Lojas diretas: ${lidas}/${lista.length} lidas`);
+for (const d of lojas.diagnostico) console.log(`  ${d.erro ? "✗" : "✓"} ${d.loja} ${d.versao}: ${d.erro || `vista ${d.vista} | parcelado ${d.parcelado}`}`);
+
+// --- Coletor: Google Shopping (gasta cota da SerpAPI) ---
+let google = { ofertas: [], erros: [], consultas: 0 };
+if (process.env.SERPAPI_KEY) {
+  google = await coletarGoogle(process.env.SERPAPI_KEY, {
+    maxFichasPorModelo: Number(process.env.MAX_FICHAS || 4),
   });
-  console.log("Sem SERPAPI_KEY: nada a buscar.");
-  process.exit(0);
+  erros.push(...google.erros);
+  console.log(`Google: ${google.ofertas.length} ofertas, ${google.consultas} consultas na SerpAPI`);
+} else {
+  erros.push("SERPAPI_KEY não cadastrada: Google Shopping ficou de fora.");
 }
 
-const { ofertas, erros } = await buscarOfertas(["A16", "F16"], apiKey);
-console.log(`${ofertas.length} ofertas encontradas`, erros.length ? `| erros: ${erros.join(" | ")}` : "");
-
-if (ofertas.length === 0 && erros.length > 0) {
-  // Busca falhou: mantém as ofertas antigas na página e mostra o erro
-  await salvar("precos.json", { ...anterior, erros, tentativaEm: agora, monitor });
-  process.exit(0);
-}
-
-await salvar("precos.json", { ofertas, erros, atualizadoEm: agora, monitor });
-
-// Histórico do menor preço de cada modelo
-const menor = (m) => {
-  const o = ofertas.find((x) => x.modelo === m);
-  return o ? { preco: o.preco, loja: o.loja } : null;
+const ofertas = juntarOfertas([lojas.ofertas, google.ofertas]);
+const fontes = {
+  lojas: { lidas, total: lista.length },
+  google: { ofertas: google.ofertas.length, consultas: google.consultas },
 };
-const historico = await ler("historico.json", []);
+await salvar("diagnostico.json", { data: agora, lojas: lojas.diagnostico, google: fontes.google, erros });
+
+if (ofertas.length === 0) {
+  await salvar("precos.json", { ...anterior, erros: erros.length ? erros : ["Nenhuma oferta encontrada."], tentativaEm: agora, monitor, fontes });
+  process.exit(0);
+}
+await salvar("precos.json", { ofertas, erros, atualizadoEm: agora, monitor, fontes });
+
+// --- Histórico: menor preço verificado de cada modelo ---
+const menor = (m) => {
+  const o = ofertas.find((x) => x.modelo === m && x.status === "verificado");
+  return o ? { preco: precoReferencia(o), loja: o.loja } : null;
+};
+const caminhoHist = new URL("historico.json", PASTA);
+const historico = await ler(caminhoHist, []);
 historico.push({ data: agora, A16: menor("A16"), F16: menor("F16") });
 await salvar("historico.json", historico.slice(-300));
 
-// Aviso no WhatsApp (só com o monitor ligado e um preço-alvo definido)
-if (monitor.ativo && monitor.alvo && ofertas.length) {
-  const melhor = ofertas[0];
-  const ultimo = await ler("alerta.json", null);
-  const repetido =
-    ultimo && melhor.preco >= ultimo.preco && Date.now() - Date.parse(ultimo.data) < UM_DIA;
-  if (melhor.preco <= monitor.alvo && !repetido) {
+// --- Alerta (só ofertas verificadas) ---
+const melhor = ofertas.find((o) => o.status === "verificado");
+if (monitor.ativo && monitor.alvo && melhor && precoReferencia(melhor) <= monitor.alvo) {
+  const caminhoAlerta = new URL("alerta.json", PASTA);
+  const ultimo = await ler(caminhoAlerta, null);
+  const repetido = ultimo && precoReferencia(melhor) >= ultimo.preco && Date.now() - Date.parse(ultimo.data) < UM_DIA;
+  if (!repetido) {
+    const p = precoReferencia(melhor);
     const texto =
-      `🔔 ${melhor.modeloNome} (RTX 4050, 16GB) por ${formatarReais(melhor.preco)}\n` +
+      `🔔 ${melhor.nomeVersao}\n${formatarReais(p)}${melhor.precoVista ? " à vista/Pix" : ""}` +
+      `${melhor.precoParcelado ? ` · ${formatarReais(melhor.precoParcelado)} parcelado` : ""}\n` +
       `Loja: ${melhor.loja}\nSeu alvo: ${formatarReais(monitor.alvo)}\n${melhor.link || ""}`;
-    if (await enviarWhatsApp(texto)) await salvar("alerta.json", { preco: melhor.preco, data: agora });
+    if (await enviarWhatsApp(texto)) await salvar("alerta.json", { preco: p, data: agora });
   }
 }
