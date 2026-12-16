@@ -40,18 +40,25 @@ async function enviarWhatsApp(texto) {
 // Aviso pelo Telegram: um bot seu (criado no @BotFather) te manda a mensagem.
 // Segredo: TELEGRAM_BOT_TOKEN. O chat é descoberto sozinho depois que você manda /start pro bot.
 async function enviarTelegram(texto) {
-  const token = process.env.TELEGRAM_BOT_TOKEN;
+  const token = (process.env.TELEGRAM_BOT_TOKEN || "").trim().replace(/^bot/i, "");
   if (!token) return false;
   const api = `https://api.telegram.org/bot${token}`;
   let chat = process.env.TELEGRAM_CHAT_ID || (await ler("vigia/telegram-chat.json", {})).id;
   if (!chat) {
-    const r = await fetch(`${api}/getUpdates`).then((x) => x.json()).catch(() => ({}));
-    const u = (r.result || []).reverse().find((x) => x.message?.chat?.type === "private");
-    if (!u) {
-      console.log("⚠ Telegram: mande /start para o seu bot e rode de novo.");
+    const eu = await fetch(`${api}/getMe`).then((x) => x.json()).catch((e) => ({ description: e.message }));
+    if (!eu.ok) {
+      console.log(`⚠ Telegram: o token foi recusado (${eu.description || "erro"}). Confira o segredo TELEGRAM_BOT_TOKEN: cole só o código que o BotFather mandou, sem espaços.`);
       return false;
     }
-    chat = u.message.chat.id;
+    const r = await fetch(`${api}/getUpdates`).then((x) => x.json()).catch(() => ({}));
+    if (r.ok === false && /webhook/i.test(r.description || "")) await fetch(`${api}/deleteWebhook`);
+    const u = (r.result || []).reverse().find((x) => (x.message || x.my_chat_member)?.chat?.type === "private");
+    if (!u) {
+      console.log(`⚠ Telegram: o token está certo (bot @${eu.result.username}), mas ainda não achei mensagem sua para ele. Abra https://t.me/${eu.result.username}, aperte "Iniciar" (ou mande /start) e rode de novo.`);
+      return false;
+    }
+    const msg = u.message || u.my_chat_member;
+    chat = msg.chat.id;
     await salvar("vigia/telegram-chat.json", { id: chat });
     console.log("Telegram: chat encontrado e guardado.");
   }
