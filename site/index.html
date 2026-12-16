@@ -49,6 +49,13 @@
     border: 1px solid var(--linha); color: var(--fraco); vertical-align: 1px; }
   .tag.barato { color: var(--verde); border-color: #1f5a41; }
 
+  .parcelado { color: var(--fraco); font-size: 13px; text-align: right; grid-column: 2; }
+  .oferta .preco small { display: block; color: var(--fraco); font-weight: 500; font-size: 12px; }
+  .destaque .parc { color: var(--texto); font-size: 15px; margin-bottom: 6px; }
+  .tag.fonte { color: var(--fraco); }
+  details.outros { margin-top: 22px; }
+  details.outros summary { cursor: pointer; color: var(--fraco); font-size: 14px; margin-bottom: 10px; }
+  details.outros .lista { opacity: .8; }
   .aviso { padding: 12px 16px; border-radius: 10px; margin-bottom: 16px; font-size: 14px; }
   .aviso.erro { background: #2a1416; color: var(--erro); border: 1px solid #5a2328; }
   .aviso.info { background: var(--card); color: var(--fraco); border: 1px solid var(--linha); }
@@ -108,9 +115,9 @@ const URL_ACTIONS = `https://github.com/${REPO}/actions/workflows/${WORKFLOW}`;
 const CHAVE_TOKEN = "busca-preco-token";
 
 const DEMO = { atualizadoEm: new Date().toISOString(), erros: [], monitor: { ativo: false }, demo: true, ofertas: [
-  { modelo: "A16", modeloNome: "TUF Gaming A16", titulo: "Notebook ASUS TUF Gaming A16 FA607NUQ RTX 4050 Ryzen 7 16GB 512GB (EXEMPLO)", loja: "Loja Exemplo A", preco: 6899.9, link: null },
-  { modelo: "F16", modeloNome: "TUF Gaming F16", titulo: "Notebook ASUS TUF Gaming F16 FX607VU Core 5 210H RTX 4050 16GB (EXEMPLO)", loja: "Loja Exemplo B", preco: 7249, link: null },
-  { modelo: "A16", modeloNome: "TUF Gaming A16", titulo: "Notebook ASUS TUF A16 FA607NUQ RTX 4050 16GB Windows 11 (EXEMPLO)", loja: "Loja Exemplo C", preco: 7394.15, link: null },
+  { modelo: "A16", status: "verificado", fonte: "Loja direta", nomeVersao: "TUF A16 · Ryzen 7 · 16GB · Windows (EXEMPLO)", titulo: "", loja: "Loja Exemplo A", precoVista: 6899.9, vistaConfirmada: true, precoParcelado: 7999, parcelamento: "10x de R$ 799,90", link: null },
+  { modelo: "F16", status: "verificado", fonte: "Google Shopping", nomeVersao: "TUF F16 · Core 5 210H · 16GB · Windows (EXEMPLO)", titulo: "", loja: "Loja Exemplo B", precoVista: 7249, vistaConfirmada: true, precoParcelado: 8499, parcelamento: "10x de R$ 849,90", link: null },
+  { modelo: "A16", status: "provavel", fonte: "Google Shopping", nomeVersao: null, titulo: "Notebook TUF A16 Ryzen 7 RTX 4050 16GB (EXEMPLO)", loja: "Loja Exemplo C", precoVista: 6500, vistaConfirmada: false, precoParcelado: null, parcelamento: null, link: null },
 ]};
 
 const $ = (id) => document.getElementById(id);
@@ -141,10 +148,38 @@ async function carregarPrecos() {
   return r.json();
 }
 
+const refPreco = (o) => o.precoVista ?? o.precoParcelado;
+const NOMES_STATUS = { verificado: "✓ versão 16GB confirmada", provavel: "diz 16GB, sem código", incerto: "não deu para confirmar" };
+
+function blocoPreco(o) {
+  if (o.precoVista != null) {
+    return `${fmt(o.precoVista)}<small>${o.vistaConfirmada ? "à vista / Pix" : "preço"}</small>`;
+  }
+  return `${fmt(o.precoParcelado)}<small>parcelado</small>`;
+}
+function linhaParcelado(o) {
+  if (o.precoVista != null && o.precoParcelado != null && o.precoParcelado > o.precoVista + 1) {
+    return `ou ${fmt(o.precoParcelado)}${o.parcelamento ? ` em ${esc(o.parcelamento)}` : " parcelado"}`;
+  }
+  return o.parcelamento && o.precoVista == null ? esc(o.parcelamento) : "";
+}
+function itemOferta(o, menorPorModelo) {
+  const href = linkSeguro(o.link);
+  const barato = menorPorModelo && menorPorModelo[o.modelo] === o;
+  return `<a class="oferta" ${href ? `href="${esc(href)}" target="_blank" rel="noopener"` : ""}>
+    <span class="loja">${esc(o.loja)}<span class="tag ${barato ? "barato" : ""}">${o.modelo}${barato ? " · menor" : ""}</span><span class="tag fonte">${esc(o.fonte)}</span></span>
+    <span class="preco">${blocoPreco(o)}</span>
+    <span class="titulo" title="${esc(o.titulo)}">${esc(o.nomeVersao || o.titulo)}</span>
+    <span class="parcelado">${linhaParcelado(o)}</span>
+  </a>`;
+}
+
 function mostrar(dados, extraAviso = "") {
   dadosAtuais = dados;
   const ativos = chips.filter((c) => c.getAttribute("aria-pressed") === "true").map((c) => c.dataset.modelo);
-  const ofertas = (dados.ofertas || []).filter((o) => ativos.includes(o.modelo));
+  const todas = (dados.ofertas || []).filter((o) => ativos.includes(o.modelo) && refPreco(o) != null);
+  const verificadas = todas.filter((o) => (o.status || "verificado") === "verificado").sort((a, b) => refPreco(a) - refPreco(b));
+  const outras = todas.filter((o) => o.status && o.status !== "verificado").sort((a, b) => refPreco(a) - refPreco(b));
 
   let avisos = extraAviso;
   if (dados.demo) avisos += `<div class="aviso info">Modo exemplo: lojas e preços inventados.</div>`;
@@ -154,35 +189,37 @@ function mostrar(dados, extraAviso = "") {
   if (!dados.atualizadoEm) {
     $("resultado").innerHTML = `<div class="vazio">Ainda não houve nenhuma busca. Clique em <b>Buscar agora</b>.<br>
       <a href="?demo=1">Ver a página com dados de exemplo</a></div>`;
-  } else if (!ofertas.length) {
-    $("resultado").innerHTML = `<div class="vazio">Nenhuma oferta com RTX 4050 e 16GB encontrada na última busca.</div>`;
   } else {
-    const melhor = ofertas[0];
-    const menorPorModelo = {};
-    ofertas.forEach((o) => { if (!(o.modelo in menorPorModelo)) menorPorModelo[o.modelo] = o; });
-    const ir = linkSeguro(melhor.link);
-    $("resultado").innerHTML = `
-      <div class="destaque">
-        <div class="rotulo">Mais barato na última busca</div>
-        <div class="preco">${fmt(melhor.preco)}</div>
-        <div class="info"><b>${esc(melhor.loja)}</b> · ${esc(melhor.modeloNome)}${melhor.entrega ? " · " + esc(melhor.entrega) : ""}</div>
-        ${ir ? `<a class="ir" href="${esc(ir)}" target="_blank" rel="noopener">Ir para a loja →</a>` : ""}
-      </div>
-      <div class="lista">
-        ${ofertas.map((o) => {
-          const href = linkSeguro(o.link);
-          const barato = menorPorModelo[o.modelo] === o;
-          return `<a class="oferta" ${href ? `href="${esc(href)}" target="_blank" rel="noopener"` : ""}>
-            <span class="loja">${esc(o.loja)}<span class="tag ${barato ? "barato" : ""}">${o.modelo}${barato ? " · menor" : ""}</span></span>
-            <span class="preco">${fmt(o.preco)}</span>
-            <span class="titulo" title="${esc(o.titulo)}">${esc(o.titulo)}</span>
-          </a>`;
-        }).join("")}
-      </div>`;
+    let html = "";
+    if (!verificadas.length) {
+      html += `<div class="vazio">Nenhuma oferta com a versão de 16GB confirmada na última busca.</div>`;
+    } else {
+      const melhor = verificadas[0];
+      const menorPorModelo = {};
+      verificadas.forEach((o) => { if (!(o.modelo in menorPorModelo)) menorPorModelo[o.modelo] = o; });
+      const ir = linkSeguro(melhor.link);
+      const parc = linhaParcelado(melhor);
+      html += `
+        <div class="destaque">
+          <div class="rotulo">Mais barato com 16GB confirmado</div>
+          <div class="preco">${fmt(refPreco(melhor))}</div>
+          <div class="parc">${melhor.precoVista != null ? (melhor.vistaConfirmada ? "à vista / Pix" : "preço anunciado") : "parcelado"}${parc ? " · " + parc : ""}</div>
+          <div class="info"><b>${esc(melhor.loja)}</b> · ${esc(melhor.nomeVersao || melhor.modelo)} · via ${esc(melhor.fonte)}</div>
+          ${ir ? `<a class="ir" href="${esc(ir)}" target="_blank" rel="noopener">Ir para a loja →</a>` : ""}
+        </div>
+        <div class="lista">${verificadas.map((o) => itemOferta(o, menorPorModelo)).join("")}</div>`;
+    }
+    if (outras.length) {
+      html += `<details class="outros"><summary>Não confirmados (${outras.length}): anúncios sem o código da versão. Confira a RAM antes de comprar.</summary>
+        <div class="lista">${outras.map((o) => `${itemOferta(o).replace('<span class="tag fonte">', `<span class="tag">${NOMES_STATUS[o.status] || ""}</span><span class="tag fonte">`)}`).join("")}</div></details>`;
+    }
+    $("resultado").innerHTML = html;
   }
 
   const partes = [];
-  if (dados.atualizadoEm) partes.push(`Última busca: ${dataHora(dados.atualizadoEm)}`, `${ofertas.length} ofertas`);
+  if (dados.atualizadoEm) partes.push(`Última busca: ${dataHora(dados.atualizadoEm)}`, `${verificadas.length} verificadas`);
+  const f = dados.fontes;
+  if (f) partes.push(`Lojas diretas: ${f.lojas.lidas}/${f.lojas.total} lidas`, `Google: ${f.google.ofertas} ofertas (${f.google.consultas} consultas)`);
   const m = dados.monitor;
   if (m) partes.push(m.ativo ? `Monitor ligado${m.alvo ? ` · aviso abaixo de ${fmt(m.alvo)}` : ""}` : "Monitor desligado");
   if (lerToken()) partes.push(`<a href="#" id="esquecer">esquecer token deste navegador</a>`);

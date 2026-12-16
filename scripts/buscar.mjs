@@ -42,7 +42,7 @@ for (const d of lojas.diagnostico) console.log(`  ${d.erro ? "✗" : "✓"} ${d.
 let google = { ofertas: [], erros: [], consultas: 0 };
 if (process.env.SERPAPI_KEY) {
   google = await coletarGoogle(process.env.SERPAPI_KEY, {
-    maxFichasPorModelo: Number(process.env.MAX_FICHAS || 4),
+    maxFichasPorModelo: Number(process.env.MAX_FICHAS || 3),
   });
   erros.push(...google.erros);
   console.log(`Google: ${google.ofertas.length} ofertas, ${google.consultas} consultas na SerpAPI`);
