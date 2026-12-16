@@ -64,5 +64,16 @@
       "preco": 6999,
       "loja": "KaBuM!"
     }
+  },
+  {
+    "data": "2026-12-16T14:49:48.706Z",
+    "A16": {
+      "preco": 7479.15,
+      "loja": "Casas Bahia"
+    },
+    "F16": {
+      "preco": 7003.08,
+      "loja": "Amazon.com.br - Retail"
+    }
   }
 ]

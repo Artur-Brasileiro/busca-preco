@@ -1,5 +1,5 @@
 {
-  "data": "2026-12-16T14:43:04.247Z",
+  "data": "2026-12-16T14:49:48.706Z",
   "lojas": [
     {
       "loja": "KaBuM!",
@@ -72,7 +72,7 @@
   ],
   "google": {
     "ofertas": 19,
-    "consultas": 6,
+    "consultas": 8,
     "fichas": [
       {
         "modelo": "A16",
@@ -279,6 +279,33 @@
         ]
       },
       {
+        "modelo": "A16",
+        "ficha": "Notebook ASUS TUF A16 AMD Ryzen 7 170 16 GB 512 GB RTX 4050 6 GB 16\" WUXGA 144 Hz Windows 11",
+        "lojas": 1,
+        "aceitas": [
+          "Mercado Livre:provavel"
+        ],
+        "recusadas": [],
+        "amostraBruta": [
+          {
+            "name": "Mercado Livre",
+            "link": "https://www.mercadolivre.com.br/notebook-asus-tuf-a16-amd-ryzen-7-170-16-gb-512-gb-rtx-4050-6-gb-16-wuxga-144-hz-windows-11/p/MLB76475634?matt_tool=18956390&utm_source=google_shopping&utm_medium=organic&pdp_filters=item_id%3AMLB7321931444&from=gshop",
+            "title": "Notebook ASUS TUF A16 AMD Ryzen 7 170 16 GB 512 GB RTX 4050 6 GB 16\" WUXGA 144 Hz Windows 11",
+            "details_and_offers": [
+              "Em estoque on-line",
+              "Frete grátis"
+            ],
+            "price": "R$ 889,26",
+            "extracted_price": 889.26,
+            "installments_description": "12x de R$ 889,26 (com juros)",
+            "monthly_payment_duration": 12,
+            "shipping": "Grátis",
+            "total": "R$ 9.251,90",
+            "extracted_total": 9251.9
+          }
+        ]
+      },
+      {
         "modelo": "F16",
         "resultadosDaBusca": 21,
         "titulos": [
@@ -307,8 +334,6 @@
           "Mercado Livre:incerto",
           "Mercado Livre:provavel",
           "Mercado Livre:verificado",
-          "KaBuM!:verificado",
-          "Carrefour:verificado",
           "connectbrasilia.com.br:provavel",
           "connectbrasilia.com.br:incerto",
           "connectbrasilia.com.br:incerto"
@@ -323,6 +348,16 @@
             "loja": "Foxti.com.br",
             "motivo": "8GB",
             "titulo": "ASUS TUF Gaming F16 FX607 FX607VU-ES51 Core 5 210H 8GB 512GB SSD 16-in Gray Rugged Gaming Notebook"
+          },
+          {
+            "loja": "KaBuM!",
+            "motivo": "esgotado",
+            "titulo": "Notebook Asus Tuf Gamer F16 Fx607vu Nvidia RTX 4050 Intel Core 5 210h 16gb Ram 512gb SSD Linux 16\" L"
+          },
+          {
+            "loja": "Carrefour",
+            "motivo": "esgotado",
+            "titulo": "Notebook Asus Tuf Gamer F16 Fx607vu Nvidia Rtx 4050 Intel Core 5 210H 16Gb Ram 512Gb Ssd Linux 16\" L"
           }
         ],
         "amostraBruta": [
@@ -441,6 +476,102 @@
             "additional_costs": "+frete",
             "total": "R$ 7.307,16",
             "extracted_total": 7307.16
+          }
+        ]
+      },
+      {
+        "modelo": "F16",
+        "ficha": "Notebook Asus TUF Gaming F16 Intel Core 5 16GB",
+        "lojas": 8,
+        "aceitas": [
+          "Hardstore Informática:provavel"
+        ],
+        "recusadas": [
+          {
+            "loja": "Pichau",
+            "motivo": "esgotado",
+            "titulo": "Notebook Gamer Asus Tuf Gaming F16, 16 Pol, FHD, Core i5-210H, 16GB, SSD 512GB, RTX 4050, Mecha Gray"
+          },
+          {
+            "loja": "KaBuM!",
+            "motivo": "esgotado",
+            "titulo": "Notebook Asus Tuf Gaming F16 Fx607vu RTX4050 Intel Core 5 210h 16gb Ram 512gb SSD WINDOWS 11 Tela Ní"
+          },
+          {
+            "loja": "Shopee",
+            "motivo": "esgotado",
+            "titulo": "Notebook ASUS TUF Gaming F16 FX607VU RTX4050 Intel Core 5 210H 16Gb Ram 512Gb SSD W11 16\" LED RL053W"
+          },
+          {
+            "loja": "Mercado Livre",
+            "motivo": "esgotado",
+            "titulo": "Notebook ASUS TUF Gaming F16, Intel Core 5, NVIDIA RTX 4050, 16GB RAM, 512GB SSD, Windows 11 Home, T"
+          },
+          {
+            "loja": "Oficina dos Bits",
+            "motivo": "esgotado",
+            "titulo": "Notebook Asus TUF Gaming FX607VU-RL053W - Intel Core 5 210H, RAM 16GB, SSD 512GB, GeForce RTX 4050, "
+          },
+          {
+            "loja": "WebContinental",
+            "motivo": "esgotado",
+            "titulo": "Notebook Gamer FX607VU-RL053W Intel Core I5 16GB 512GB SSD Tela 16 Full HD Cinza, Prata"
+          },
+          {
+            "loja": "HD Store",
+            "motivo": "esgotado",
+            "titulo": "NOTEBOOK GAMER ASUS TUF 16\" WUXGA FX607VU-RL053W/CORE 5 210H/16GB/512G"
+          }
+        ],
+        "amostraBruta": [
+          {
+            "name": "Hardstore Informática",
+            "link": "https://hardstore.com.br/shop/products/notebook-gamer-asus-tuf-gaming-f16-fx607vu-intel-core-5-210h-16gb-ddr5-ssd-512gb-nvme-geforce-rtx-4050-tela-16-wuxga-144hz-windows-11-home?srsltid=AY6E963tENSRQ4t3sD-RgwMjKThwIrTZFacsiquRcGskCErdKvQbQ2RdlMI",
+            "title": "Notebook Gamer ASUS TUF Gaming F16 FX607VU - Intel Core 5 210H, 16GB DDR5, SSD 512GB NVMe, GeForce RTX 4050, Tela 16\" WUXGA 144Hz, Windows",
+            "details_and_offers": [
+              "Em estoque on-line",
+              "Frete grátis",
+              "Até 7 dia(s)"
+            ],
+            "price": "R$ 1.039,12",
+            "extracted_price": 1039.12,
+            "monthly_payment_duration": 12,
+            "shipping": "Grátis",
+            "total": "R$ 10.599,00",
+            "extracted_total": 10599
+          },
+          {
+            "name": "Pichau",
+            "link": "https://www.pichau.com.br/notebook-gamer-asus-tuf-gaming-f16-16-pol-fhd-core-i5-210h-16gb-ssd-512gb-rtx-4050-mecha-gray-fx607vu-rl053w?srsltid=AY6E960qsnJGeO3vC_TJibuNqRGzANKjwRCiDyiFT09BFKObLQmUN09ZMgw",
+            "title": "Notebook Gamer Asus Tuf Gaming F16, 16 Pol, FHD, Core i5-210H, 16GB, SSD 512GB, RTX 4050, Mecha Gray, FX607VU-RL053W",
+            "rating": 4.4,
+            "reviews": 13227,
+            "details_and_offers": [
+              "Esgotado on-line",
+              "Devolução grátis em até 7 dia(s)"
+            ],
+            "price": "R$ 7.399,99",
+            "extracted_price": 7399.99,
+            "additional_costs": "+frete",
+            "total": "R$ 7.399,99",
+            "extracted_total": 7399.99
+          },
+          {
+            "name": "KaBuM!",
+            "link": "https://www.kabum.com.br/produto/877779/notebook-asus-tuf-gaming-f16-fx607vu-rtx4050-intel-core-5-210h-16gb-ram-512gb-ssd-windows-11-tela-nivel-ips-16-led-144hz-gray-rl053w?srsltid=AY6E963X9qkX6sht2InCh0vCkt-WlUNPAj5KRZrk_aiq7fppT3Y_7XFLFGc",
+            "title": "Notebook Asus Tuf Gaming F16 Fx607vu RTX4050 Intel Core 5 210h 16gb Ram 512gb SSD WINDOWS 11 Tela Nível Ips 16\" LED 144hz Gray - Rl053w",
+            "rating": 4.3,
+            "reviews": 1774,
+            "details_and_offers": [
+              "Esgotado on-line",
+              "Até 7 dia(s)"
+            ],
+            "price": "R$ 849,90",
+            "extracted_price": 849.9,
+            "monthly_payment_duration": 10,
+            "additional_costs": "+frete",
+            "total": "R$ 7.224,15",
+            "extracted_total": 7224.15
           }
         ]
       }
