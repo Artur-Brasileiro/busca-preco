@@ -20,6 +20,7 @@ assert.equal(status("Notebook ASUS TUF Gaming F16 FX607VU.RL008 Intel Core i7 RT
 assert.equal(status("TUF Gaming F16 FX608JHR RTX 5050 16GB", "F16"), "descartar");
 assert.equal(status("Capa para ASUS TUF A16 RTX 4050 16GB", "A16"), "descartar");
 assert.equal(status("Notebook ASUS TUF A16 RTX 4050 8GB RAM", "A16"), "descartar");
+assert.equal(status("Notebook Asus Tuf Gaming Fx607vu-rl053w - Intel Core 5 210h, Ram 32gb, SSD 512gb, RTX 4050 Modelo V16 (V3607VU)", "F16"), "descartar");
 // Sem código: "provável" (diz 16GB) ou "incerto"
 assert.equal(status("Notebook Gamer ASUS TUF Gaming A16 AMD Ryzen 7 RTX 4050 16GB RAM", "A16"), "provavel");
 assert.equal(status("Notebook ASUS TUF A16 Ryzen 7 RTX 4050 6GB", "A16"), "incerto");

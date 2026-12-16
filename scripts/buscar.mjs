@@ -55,7 +55,8 @@ const fontes = {
   lojas: { lidas, total: lista.length },
   google: { ofertas: google.ofertas.length, consultas: google.consultas },
 };
-await salvar("diagnostico.json", { data: agora, lojas: lojas.diagnostico, google: fontes.google, erros });
+const fichasGoogle = google.fichas || [];
+await salvar("diagnostico.json", { data: agora, lojas: lojas.diagnostico, google: { ...fontes.google, fichas: fichasGoogle }, erros });
 
 if (ofertas.length === 0) {
   await salvar("precos.json", { ...anterior, erros: erros.length ? erros : ["Nenhuma oferta encontrada."], tentativaEm: agora, monitor, fontes });
