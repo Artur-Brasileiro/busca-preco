@@ -31,11 +31,11 @@ Para testar, abra **Actions → Vigia de ofertas → Run workflow**. O log mostr
 ```json
 [
   {
-    "nome": "Notebook ASUS TUF A16 / F16 com RTX 4050 e 16GB",
-    "precisa":   ["tuf", "a16 | f16 | fa607 | fx607", "4050"],
-    "proibido":  ["8gb ram", "ram 8gb", "rl035", "3050", "usado"],
-    "precoMaximo": 7500,
-    "confirmaSe": ["rl019w", "rl053w", "16gb"]
+    "nome": "Notebook ASUS TUF Gaming F16 com RTX 5060",
+    "precisa":   ["tuf", "f16 | fx608", "5060"],
+    "proibido":  ["8gb ram", "ram 8gb", "rv261", "usado"],
+    "precoMaximo": 9500,
+    "confirmaSe": ["rv260w", "rv150w", "16gb"]
   }
 ]
 ```

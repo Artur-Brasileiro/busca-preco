@@ -10,23 +10,24 @@ const bate = (texto, preco = null) => conferir(tuf, texto, preco);
 // Mensagem real do @jptechnotebooks (F16 com RTX 3050) → não pode avisar
 assert.equal(bate("APENAS PELO APLICATIVO🔥\nNotebook ASUS TUF Gaming F16 RTX 3050 (VERSÃO COM 16GB RAM)\n-Intel® Core™ 5 210H\n-RTX 3050 6gb (65W)").bate, false);
 // A versão certa
-let r = bate("🔥 Notebook ASUS TUF Gaming A16 FA607NUQ-RL019W\nRyzen 7 | RTX 4050 | 16GB\n💰 R$ 6.999 no PIX", 6999);
+let r = bate("🔥 Notebook ASUS TUF Gaming F16 FX608JMR-RV260W\nCore i5 14450HX | RTX 5060 | 16GB\n💰 R$ 8.299 no PIX", 8299);
 assert.equal(r.bate, true);
 assert.equal(r.confirmado, true);
-assert.equal(bate("TUF F16 FX607VU Core 5 RTX4050 16 GB RAM").bate, true); // "RTX4050" e "16 GB"
-assert.equal(bate("Notebook Asus Tuf Gaming F16 Fx607vu Rtx 4050 Intel Core 5 210h").confirmado, false); // sem RAM
+assert.equal(bate("TUF F16 FX608JMR Core i7 RTX5060 16 GB RAM").bate, true); // "RTX5060" e "16 GB"
+assert.equal(bate("Notebook Asus Tuf Gaming F16 Fx608jmr Rtx 5060 Intel Core i7").confirmado, false); // sem RAM
 // Proibidos
-assert.equal(bate("Notebook ASUS TUF A16 RTX 4050 8GB RAM RL035").bate, false);
-assert.equal(bate("Notebook ASUS TUF A16 RTX 4050 8 GB de RAM").bate, false);
-assert.equal(bate("ASUS TUF A16 FA607NUQ.RL035 RTX 4050").bate, false);
-assert.equal(bate("Capa para notebook ASUS TUF A16 RTX 4050").bate, false);
-assert.equal(bate("TUF A16 RTX 4050 16GB - Recondicionado").bate, false);
-// Preço acima do máximo
-assert.equal(bate("TUF A16 RTX 4050 16GB", 9999).bate, true); // sem trava de preço
-// Outros notebooks não confundem
-assert.equal(bate("Acer Nitro V15 RTX 4050 16GB").bate, false);
-assert.equal(bate("ASUS ROG Strix G16 RTX 4050").bate, false);
-assert.equal(bate("Notebook ASUS Vivobook 16 RTX 4050").bate, false);
+assert.equal(bate("Notebook ASUS TUF F16 RTX 5060 8GB RAM KeepOS").bate, false);
+assert.equal(bate("Notebook ASUS TUF Gaming F16 FX608JMR-RV261 RTX 5060").bate, false); // versão de 8GB
+assert.equal(bate("Capa para notebook ASUS TUF F16 RTX 5060").bate, false);
+assert.equal(bate("TUF F16 RTX 5060 16GB - Recondicionado").bate, false);
+// Sem trava de preço
+assert.equal(bate("TUF F16 RTX 5060 16GB", 12999).bate, true);
+// Outros notebooks / outras placas não confundem
+assert.equal(bate("Notebook ASUS TUF Gaming A16 RTX 4050 16GB RL019W").bate, false);
+assert.equal(bate("Notebook ASUS TUF Gaming F16 RTX 5050 16GB").bate, false);
+assert.equal(bate("Acer Nitro V16 RTX 5060 16GB").bate, false);
+assert.equal(bate("ASUS ROG Strix G16 RTX 5060").bate, false);
+assert.equal(bate("Placa de Vídeo ASUS TUF Gaming RTX 5060").bate, false);
 
 // Leitura da página do Telegram + preço/cupom/loja
 const html = `<div class="tgme_widget_message_wrap js-widget_message_wrap"><div class="tgme_widget_message" data-post="canalx/10">
@@ -58,8 +59,8 @@ assert.equal(qual.titulo, "Acer Aspire Nitro V16 ANV16-I31-58MM");
 assert.deepEqual(pick(real("💻 Lenovo IdeaPad Slim 3 83TYS01300\n\n✅ Por R$ 3.499 \n✅ até 10x de R$ 349 SEM JUROS \nou 12x para PRIME")),
   [3499, false, 3490, "10x de R$ 349,00", null]);
 // "RAM 8 GB" (formato do Qual Notebook) é proibido para o TUF
-assert.equal(bate("💻 ASUS TUF Gaming A16 FA607NUQ\nRyzen 7 | GeForce RTX 4050\nRAM 8 GB | SSD 512 GB").bate, false);
-assert.equal(bate("💻 ASUS TUF Gaming F16 FX607VU\nCore 5 210H | GeForce RTX 4050\nRAM 16 GB | SSD 512 GB").bate, true);
+assert.equal(bate("💻 ASUS TUF Gaming F16 FX608JMR\nCore i5 14450HX | GeForce RTX 5060\nRAM 8 GB | SSD 512 GB").bate, false);
+assert.equal(bate("💻 ASUS TUF Gaming F16 FX608JMR\nCore i5 14450HX | GeForce RTX 5060\nRAM 16 GB | SSD 512 GB").bate, true);
 
 console.log("ok — mensagens reais passaram");
 const q2 = real("Lançamento da marca com Cupom Exclusivo 🆕\n\n==========\n💻 Notebook XPTO 15 RTX 4050\n==========\n✅ Por R$ 4.909 no Pix\nAtive os cupons ✳️\n----------\nVer na loja");
