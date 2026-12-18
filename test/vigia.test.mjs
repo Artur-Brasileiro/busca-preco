@@ -35,6 +35,7 @@ assert.equal(r.confirmado, false);
 assert.equal(r.atencao.length, 1);
 assert.equal(bate("Notebook ASUS TUF Gaming F16 TU326W RTX 5060 Core i7 16GB").atencao.length, 1);
 assert.equal(bate("TUF F16 FX608JMR-RV260W RTX 5060 16GB 165Hz").atencao.length, 0);
+assert.equal(bate("Notebook ASUS TUF Gaming F16 TU325 RTX 5060 i5 16GB Linux").atencao.length, 1);
 // Preço bom (até 9100) só destaca, não bloqueia
 assert.equal(bate("TUF F16 FX608JMR-RV260W RTX 5060 16GB", 8924).precoBom, true);
 assert.equal(bate("TUF F16 FX608JMR-RV260W RTX 5060 16GB", 9134).precoBom, false);
