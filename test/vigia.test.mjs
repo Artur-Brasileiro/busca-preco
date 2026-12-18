@@ -28,6 +28,17 @@ assert.equal(bate("Notebook ASUS TUF Gaming F16 RTX 5050 16GB").bate, false);
 assert.equal(bate("Acer Nitro V16 RTX 5060 16GB").bate, false);
 assert.equal(bate("ASUS ROG Strix G16 RTX 5060").bate, false);
 assert.equal(bate("Placa de Vídeo ASUS TUF Gaming RTX 5060").bate, false);
+// Versão JMI (tela 144Hz): ainda avisa, mas com alerta e sem "✓"
+r = bate("Notebook ASUS TUF Gaming F16, Intel Core i5 14450HX, RTX 5060, 16GB, 512GB, 16\" FHD 144Hz FX608JMI-TU321W", 9899);
+assert.equal(r.bate, true);
+assert.equal(r.confirmado, false);
+assert.equal(r.atencao.length, 1);
+assert.equal(bate("Notebook ASUS TUF Gaming F16 TU326W RTX 5060 Core i7 16GB").atencao.length, 1);
+assert.equal(bate("TUF F16 FX608JMR-RV260W RTX 5060 16GB 165Hz").atencao.length, 0);
+// Preço bom (até 8300) só destaca, não bloqueia
+assert.equal(bate("TUF F16 FX608JMR-RV260W RTX 5060 16GB", 8159).precoBom, true);
+assert.equal(bate("TUF F16 FX608JMR-RV260W RTX 5060 16GB", 8924).precoBom, false);
+assert.equal(bate("TUF F16 FX608JMR-RV260W RTX 5060 16GB").precoBom, false); // sem preço
 
 // Leitura da página do Telegram + preço/cupom/loja
 const html = `<div class="tgme_widget_message_wrap js-widget_message_wrap"><div class="tgme_widget_message" data-post="canalx/10">

@@ -79,7 +79,9 @@ async function enviarAviso(texto) {
 }
 
 function montarAviso(desejo, o, conf) {
-  const linhas = [`🔔 *${desejo.nome}*`, "", o.titulo];
+  const linhas = [`🔔 *${desejo.nome}*`];
+  if (conf.precoBom) linhas.push(`🔥 PREÇO BOM: até ${formatarReais(desejo.precoBom)}`);
+  linhas.push("", o.titulo);
   if (o.precoVista == null && o.precoParcelado != null) {
     linhas.push(`💰 ${formatarReais(o.precoParcelado)} em ${o.parcelamento || "parcelas"}`);
   } else if (o.preco != null) {
@@ -91,7 +93,8 @@ function montarAviso(desejo, o, conf) {
   }
   if (o.cupom) linhas.push(`🎟 Cupom: ${o.cupom}`);
   if (o.loja) linhas.push(`🏬 ${o.loja}`);
-  linhas.push(conf.confirmado ? "✓ bate com a configuração que você quer" : "⚠ confira a configuração antes de comprar");
+  if (conf.atencao?.length) for (const a of conf.atencao) linhas.push(a);
+  else linhas.push(conf.confirmado ? "✓ bate com a configuração que você quer" : "⚠ confira a configuração antes de comprar");
   if (o.link) linhas.push(`🛒 ${o.link}`);
   linhas.push(`📣 ${o.post}`);
   return linhas.join("\n");

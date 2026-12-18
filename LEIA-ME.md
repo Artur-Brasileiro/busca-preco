@@ -45,6 +45,8 @@ Para testar, abra **Actions → Vigia de ofertas → Run workflow**. O log mostr
 - **precoMaximo**: ignora ofertas mais caras. Se a mensagem não tiver preço, ele avisa mesmo assim.
 - **precoMinimo** (opcional): ignora valores baixos, como acessórios.
 - **confirmaSe** (opcional): se aparecer, o aviso diz "✓ bate com a configuração". Se não aparecer, diz "⚠ confira".
+- **atencaoSe** (opcional): lista de `{ "termos": [...], "texto": "..." }`. Se algum termo aparecer, o aviso chega mesmo assim, mas com esse texto no lugar do "✓" (ex.: avisar que é a versão JMI, com tela de 144Hz).
+- **precoBom** (opcional): ofertas até esse valor ganham "🔥 PREÇO BOM" no topo do aviso. Não bloqueia nada.
 
 Maiúsculas, acentos e espaços não importam: "16 GB", "16gb" e "RTX4050" funcionam. Para vigiar outra coisa, acrescente outro bloco `{ ... }` na lista. Dá para editar direto no GitHub, pelo lápis ✏️.
 
